@@ -3,7 +3,8 @@ PROGRAMS = {
   FILE_MANAGER = "nautilus",
   MENU = "walker",
   BROWSER = "brave",
-  VPN = "protonvpn connect",
+  VPN = os.getenv("DOT_HYPR_VPN"),
+  WALLPAPER = "$HOME/.config/hypr/scripts/wallpaper.sh",
 }
 
 CMD = {

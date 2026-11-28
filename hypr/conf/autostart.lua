@@ -19,9 +19,14 @@ hl.on("hyprland.start", function()
     })
   end
 
-  exec("hyprctl hyprpaper")
+  exec("hyprpaper")
+  exec(PROGRAMS.WALLPAPER .. " restore")
   exec("walker --gapplication-service")
-  exec(PROGRAMS.VPN)
+
+  if PROGRAMS.VPN then
+    exec(PROGRAMS.VPN)
+  end
+
   exec(PROGRAMS.TERMINAL)
   exec(PROGRAMS.BROWSER)
 end)

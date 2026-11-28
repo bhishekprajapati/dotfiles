@@ -20,6 +20,8 @@ do -- CMD Key Binds
   bind({ KEYS.E }, hl.dsp.exec_cmd(PROGRAMS.FILE_MANAGER))
   bind({ KEYS.SPACE }, hl.dsp.exec_cmd(PROGRAMS.MENU))
   bind({ KEYS.M }, hl.dsp.exec_cmd(CMD.HYPRLAND.SHUTDOWN))
+  bind({ KEYS.W }, hl.dsp.exec_cmd(PROGRAMS.WALLPAPER .. " pick"))
+  bind({ KEYS.SHIFT, KEYS.W }, hl.dsp.exec_cmd(PROGRAMS.WALLPAPER .. " random"))
 
   bind({}, hl.dsp.exec_cmd("playerctl next"), {
     locked = true,
