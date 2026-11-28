@@ -1,23 +1,28 @@
+local ok, colors = pcall(require, "conf.colors")
+if not ok then
+  colors = { accent = "d946ef", background = "1a1a1a" }
+end
+
 hl.config({
   general = {
     gaps_in = 7,
     gaps_out = 7,
-    border_size = 0,
+    border_size = 2,
 
     col = {
       active_border = {
         colors = {
-          "rgba(33ccffee)",
-          "rgba(00ff99ee)",
+          "rgba(" .. colors.accent .. "00)",
+          "rgba(" .. colors.accent .. "ee)",
         },
         angle = 45,
       },
-      inactive_border = "rgba(595959aa)",
+      inactive_border = "rgba(00000000)",
     },
   },
 
   decoration = {
-    rounding = 7,
+    rounding = 12,
     rounding_power = 2,
 
     active_opacity = 1.0,
@@ -32,8 +37,8 @@ hl.config({
 
     blur = {
       enabled = true,
-      size = 3,
-      passes = 1,
+      size = 8,
+      passes = 3,
       vibrancy = 0.1696,
     },
   },
