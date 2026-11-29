@@ -8,3 +8,4 @@ kitty = { template = "kitty.conf", target = "~/.local/state/wallust/kitty.conf" 
 hypr = { template = "hypr.lua", target = "~/.local/state/wallust/hypr.lua" }
 rofi = { template = "rofi.rasi", target = "~/.local/state/wallust/rofi.rasi" }
 mako = { template = "mako", target = "~/.local/state/wallust/mako" }
+waybar = { template = "waybar.css", target = "~/.local/state/wallust/waybar.css" }

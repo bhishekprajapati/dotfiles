@@ -1,0 +1,74 @@
+@import "colors.css";
+@import url("file:///home/abhishek/.local/state/wallust/waybar.css");
+
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 13px;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+}
+
+window#waybar {
+  background: alpha(@bg, 0.85);
+  color: @fg;
+  border-radius: 12px;
+}
+
+tooltip {
+  background: @bg-alt;
+  border-radius: 8px;
+}
+
+tooltip label {
+  color: @fg;
+}
+
+#workspaces {
+  margin-left: 6px;
+}
+
+#workspaces button {
+  color: @fg-dim;
+  background: transparent;
+  padding: 0 8px;
+  margin: 5px 1px;
+  border-radius: 8px;
+}
+
+#workspaces button:hover {
+  background: @bg-alt;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+#workspaces button.active {
+  color: @accent;
+  background: @bg-alt;
+}
+
+#workspaces button.urgent {
+  color: @bg;
+  background: @accent;
+}
+
+#clock {
+  color: @fg;
+  font-weight: bold;
+}
+
+#tray,
+#pulseaudio,
+#network {
+  color: @fg;
+  padding: 0 10px;
+}
+
+#network {
+  margin-right: 6px;
+}
+
+#pulseaudio.muted,
+#network.disconnected {
+  color: @fg-dim;
+}
