@@ -10,3 +10,10 @@ hl.layer_rule({
   blur = true,
   ignore_alpha = 0.5,
 })
+
+hl.layer_rule({
+  name = "blur-notifications",
+  match = { namespace = "^notifications$" },
+  blur = true,
+  ignore_alpha = 0.5,
+})

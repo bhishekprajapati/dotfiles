@@ -1,0 +1,4 @@
+background-color={{color13 | darken(0.75)}}
+text-color={{foreground}}
+progress-color=over {{color13}}55
+format=<b><span color="{{color13}}">%s</span></b>\n%b

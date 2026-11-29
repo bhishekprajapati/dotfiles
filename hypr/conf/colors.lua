@@ -1,4 +1,4 @@
 return {
-  accent = "A485DD",
-  background = "010009",
+  accent = "B8DCCE",
+  background = "000100",
 }

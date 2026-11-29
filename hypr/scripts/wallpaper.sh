@@ -19,6 +19,7 @@ apply() {
     done
   done
   pkill -USR1 -x kitty || true
+  makoctl reload || true
   hyprctl reload config-only >/dev/null || true
   mkdir -p "$state"
   printf '%s\n' "$1" >"$current"
