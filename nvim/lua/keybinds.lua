@@ -4,6 +4,24 @@ local map = {
   { "n", "<C-s>", "<cmd>write<cr>", { desc = "Save Buffer" } },
   { "i", "<C-s>", "<Esc><cmd>write<cr>", { desc = "Save Buffer" } },
   { "i", "jj", "<Esc>", { desc = "Switch to Normal Mode" } },
+
+  {
+    "n",
+    "<leader>|",
+    "<cmd>vsplit<cr>",
+    { desc = "Split Window Side by Side" },
+  },
+  {
+    "n",
+    "<leader>-",
+    "<cmd>split<cr>",
+    { desc = "Split Window Top and Bottom" },
+  },
+
+  { "n", "<C-h>", "<C-w>h", { desc = "Focus Left Window" } },
+  { "n", "<C-j>", "<C-w>j", { desc = "Focus Lower Window" } },
+  { "n", "<C-k>", "<C-w>k", { desc = "Focus Upper Window" } },
+  { "n", "<C-l>", "<C-w>l", { desc = "Focus Right Window" } },
 }
 
 for _, bind in ipairs(map) do
