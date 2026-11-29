@@ -18,6 +18,13 @@ local map = {
     { desc = "Split Window Top and Bottom" },
   },
 
+  {
+    "n",
+    "<leader>bd",
+    "<cmd>bd<cr>",
+    { desc = "Close window buffer" },
+  },
+
   { "n", "<C-h>", "<C-w>h", { desc = "Focus Left Window" } },
   { "n", "<C-j>", "<C-w>j", { desc = "Focus Lower Window" } },
   { "n", "<C-k>", "<C-w>k", { desc = "Focus Upper Window" } },
