@@ -1,4 +1,5 @@
-local ok, colors = pcall(require, "conf.colors")
+local ok, colors =
+  pcall(dofile, os.getenv("HOME") .. "/.local/state/wallust/hypr.lua")
 if not ok then
   colors = { accent = "d946ef", background = "1a1a1a" }
 end

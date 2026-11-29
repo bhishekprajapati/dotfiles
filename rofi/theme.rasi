@@ -1,4 +1,5 @@
 @import "colors.rasi"
+@import "~/.local/state/wallust/rofi.rasi"
 
 * {
   background-color: transparent;

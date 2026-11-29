@@ -11,6 +11,7 @@ list() {
 }
 
 apply() {
+  mkdir -p "${XDG_STATE_HOME:-$HOME/.local/state}/wallust"
   wallust run -q -s "$1" || true
   hyprctl monitors | awk '/^Monitor /{print $2}' | while read -r monitor; do
     for _ in $(seq 50); do

@@ -12,4 +12,4 @@ max-icon-size=40
 icon-border-radius=8
 default-timeout=5000
 
-include=~/.config/mako/colors
+include=~/.local/state/wallust/mako
