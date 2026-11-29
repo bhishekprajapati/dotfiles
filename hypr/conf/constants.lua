@@ -1,7 +1,7 @@
 PROGRAMS = {
   TERMINAL = "kitty",
   FILE_MANAGER = "nautilus",
-  MENU = "walker",
+  MENU = "rofi -show drun",
   BROWSER = "brave",
   VPN = os.getenv("DOT_HYPR_VPN"),
   WALLPAPER = "$HOME/.config/hypr/scripts/wallpaper.sh",

@@ -26,7 +26,11 @@ apply() {
 
 pick() {
   local choice
-  choice=$(list | xargs -r -d '\n' -n1 basename | walker --dmenu) || exit 0
+  choice=$(
+    list | while read -r path; do
+      printf '%s\0icon\x1f%s\n' "$(basename "$path")" "$path"
+    done | rofi -dmenu -i -show-icons -p wallpaper -theme "$HOME/.config/rofi/wallpaper.rasi"
+  ) || exit 0
   [[ -n $choice ]] && apply "$dir/$choice"
 }
 

@@ -1,0 +1,23 @@
+@import "theme.rasi"
+
+window {
+  width: 70%;
+}
+
+listview {
+  columns: 4;
+  lines: 2;
+}
+
+element {
+  orientation: vertical;
+  padding: 10px;
+}
+
+element-icon {
+  size: 12em;
+}
+
+element-text {
+  horizontal-align: 0.5;
+}

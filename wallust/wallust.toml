@@ -6,3 +6,4 @@ fallback_generator = "interpolate"
 [templates]
 kitty = { template = "kitty.conf", target = "~/.config/kitty/confs/wallust.conf" }
 hypr = { template = "hypr.lua", target = "~/.config/hypr/conf/colors.lua" }
+rofi = { template = "rofi.rasi", target = "~/.config/rofi/colors.rasi" }

@@ -1,0 +1,7 @@
+* {
+  bg:     {{background}}e6;
+  bg-alt: {{background | lighten(0.08)}};
+  fg:     {{foreground}};
+  fg-dim: {{color8}};
+  accent: {{color13}};
+}
