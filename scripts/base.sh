@@ -2,7 +2,7 @@
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
-banner "Installing base packages..."
+banner "Base system"
 
 install_repo \
   base-devel \
@@ -40,5 +40,4 @@ install_yay
 
 enable_service NetworkManager
 
-echo "Base packages are installed"
-echo "######################################################################################"
+finish "Base system ready"

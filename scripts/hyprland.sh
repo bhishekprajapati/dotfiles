@@ -3,7 +3,7 @@ set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 root="$(dirname "${BASH_SOURCE[0]}")/.."
 
-banner "Installing hyprland packages..."
+banner "Hyprland desktop"
 
 install_repo \
   hyprland \
@@ -37,5 +37,4 @@ install_system_file "$root/sddm/astronaut.conf.user" \
 
 enable_service sddm
 
-echo "Hyprland packages are installed"
-echo "######################################################################################"
+finish "Hyprland desktop ready"
