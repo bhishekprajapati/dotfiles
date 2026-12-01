@@ -1,6 +1,7 @@
 #! /usr/bin/env bash
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
+root="$(dirname "${BASH_SOURCE[0]}")/.."
 
 banner "Installing hyprland packages..."
 
@@ -26,6 +27,13 @@ install_repo \
   pavucontrol \
   network-manager-applet \
   imagemagick
+
+install_aur \
+  sddm-astronaut-theme
+
+install_system_file "$root/sddm/theme.conf" /etc/sddm.conf.d/theme.conf
+install_system_file "$root/sddm/astronaut.conf.user" \
+  /usr/share/sddm/themes/sddm-astronaut-theme/Themes/astronaut.conf.user
 
 enable_service sddm
 
