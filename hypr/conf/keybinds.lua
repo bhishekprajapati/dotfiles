@@ -22,6 +22,8 @@ do -- CMD Key Binds
   bind({ KEYS.M }, hl.dsp.exec_cmd(CMD.HYPRLAND.SHUTDOWN))
   bind({ KEYS.W }, hl.dsp.exec_cmd(PROGRAMS.WALLPAPER .. " pick"))
   bind({ KEYS.SHIFT, KEYS.W }, hl.dsp.exec_cmd(PROGRAMS.WALLPAPER .. " random"))
+  bind({ KEYS.N }, hl.dsp.exec_cmd("hyprctl hyprsunset reset"))
+  bind({ KEYS.SHIFT, KEYS.N }, hl.dsp.exec_cmd("hyprctl hyprsunset identity"))
 
   bind({}, hl.dsp.exec_cmd("playerctl next"), {
     locked = true,

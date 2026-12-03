@@ -20,6 +20,7 @@ hl.on("hyprland.start", function()
   end
 
   exec("hyprpaper")
+  exec("hyprsunset")
   exec(PROGRAMS.WALLPAPER .. " restore; waybar")
 
   if PROGRAMS.VPN then

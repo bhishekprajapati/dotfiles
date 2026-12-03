@@ -26,7 +26,8 @@ install_repo \
   playerctl \
   pavucontrol \
   network-manager-applet \
-  imagemagick
+  imagemagick \
+  hyprsunset
 
 install_aur \
   sddm-astronaut-theme
