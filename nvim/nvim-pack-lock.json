@@ -1,5 +1,9 @@
 {
   "plugins": {
+    "aerial": {
+      "rev": "fcc00b2bea7e831899087b7ba7cca073bcfe29cb",
+      "src": "https://github.com/stevearc/aerial.nvim"
+    },
     "catppuccin": {
       "rev": "edefef779ab08ce1a4a404713e3012b0d202bd35",
       "src": "https://github.com/catppuccin/nvim"
