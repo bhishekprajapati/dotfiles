@@ -1,0 +1,18 @@
+local colors = {
+  StatusLine = { fg = "#e6edf3", bg = "#21262d" },
+  StatusLineNC = { fg = "#7d8590", bg = "#161b22" },
+  FloatBorder = { link = "DiagnosticSignInfo" },
+}
+
+local function apply()
+  for group, hl in pairs(colors) do
+    vim.api.nvim_set_hl(0, group, hl)
+  end
+end
+
+vim.api.nvim_create_autocmd("ColorScheme", {
+  group = vim.api.nvim_create_augroup("HighlightOverrides", { clear = true }),
+  callback = apply,
+})
+
+apply()

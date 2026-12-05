@@ -1,31 +1,55 @@
-pcall(vim.api.nvim_clear_autocmds, { group = "nvim.progress" })
+local active = {}
+
+local function text(value, name)
+  local parts = { name .. ":", value.title }
+  if value.percentage then
+    table.insert(parts, value.percentage .. "%")
+  end
+  if value.message then
+    local message = value.message:gsub(":.*$", "")
+    table.insert(parts, message)
+  end
+  return table.concat(parts, " ")
+end
+
+function LspProgressStatus()
+  local latest
+  for _, entry in pairs(active) do
+    if not latest or entry.at > latest.at then
+      latest = entry
+    end
+  end
+  return latest and (latest.text .. "  ") or ""
+end
 
 vim.api.nvim_create_autocmd("LspProgress", {
-  group = vim.api.nvim_create_augroup("LspProgressEcho", { clear = true }),
+  group = vim.api.nvim_create_augroup("LspProgressStatus", { clear = true }),
   callback = function(ev)
     local value = ev.data.params.value
     if type(value) ~= "table" then
       return
     end
 
-    local client = vim.lsp.get_client_by_id(ev.data.client_id)
-    local name = client and client.name or "lsp"
-    local title = value.title and (name .. ": " .. value.title) or name
-    local message = value.message or "done"
-    local room = vim.o.columns - vim.fn.strdisplaywidth(title) - 24
+    local key = ev.data.client_id .. "." .. tostring(ev.data.params.token)
 
-    if vim.fn.strdisplaywidth(message) > room then
-      message = room > 1 and vim.fn.strcharpart(message, 0, room - 1) .. "…"
-        or ""
+    if value.kind == "end" then
+      active[key] = nil
+    else
+      local client = vim.lsp.get_client_by_id(ev.data.client_id)
+      local previous = active[key]
+      if value.kind == "report" and previous then
+        value.title = value.title or previous.title
+      end
+      active[key] = {
+        title = value.title,
+        text = text(value, client and client.name or "lsp"),
+        at = vim.uv.hrtime(),
+      }
     end
 
-    vim.api.nvim_echo({ { message } }, false, {
-      id = "lsp." .. ev.data.client_id .. "." .. ev.data.params.token,
-      kind = "progress",
-      source = "vim.lsp",
-      title = title,
-      status = value.kind ~= "end" and "running" or "success",
-      percent = value.percentage,
-    })
+    vim.cmd.redrawstatus()
   end,
 })
+
+local default = vim.api.nvim_get_option_info2("statusline", {}).default
+vim.o.statusline = default:gsub("%%=", "%%=%%{v:lua.LspProgressStatus()}", 1)
