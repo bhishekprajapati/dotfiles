@@ -11,6 +11,18 @@ return DefineLoaderSpec({
             autotrigger = true,
           })
         end
+
+        local function map(modes, lhs, rhs, desc)
+          vim.keymap.set(modes, lhs, rhs, { buffer = args.buf, desc = desc })
+        end
+
+        map("n", "gd", vim.lsp.buf.definition, "Go to Definition")
+        map("n", "gD", vim.lsp.buf.declaration, "Go to Declaration")
+        map("n", "<leader>cf", function()
+          vim.lsp.buf.code_action({
+            context = { only = { "source" }, diagnostics = {} },
+          })
+        end, "File Actions")
       end,
     })
 
