@@ -32,6 +32,10 @@
       "rev": "4648fd8ba5c678d7e2db75ae44ffac269bb589d8",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
+    "nvim-tree": {
+      "rev": "63b7330372413763319678e97cd8fba525d64994",
+      "src": "https://github.com/nvim-tree/nvim-tree.lua"
+    },
     "oil": {
       "rev": "d3733d933833a0e59b813ecec99341527adf0c28",
       "src": "https://github.com/stevearc/oil.nvim"
