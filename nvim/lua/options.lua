@@ -18,3 +18,4 @@ vim.opt.fillchars:append({
 vim.opt.expandtab = true
 vim.opt.shiftwidth = 2
 vim.opt.tabstop = 2
+vim.opt.signcolumn = "yes:2"

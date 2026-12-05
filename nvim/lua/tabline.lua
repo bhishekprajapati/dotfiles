@@ -7,6 +7,35 @@ local function icon_hl(icon_group, selected)
   return name
 end
 
+local git_parts = {
+  { key = "added", sign = "+", group = "GitSignsAdd" },
+  { key = "changed", sign = "~", group = "GitSignsChange" },
+  { key = "removed", sign = "-", group = "GitSignsDelete" },
+}
+
+local function git_status(buf, selected, base)
+  local status = vim.b[buf].gitsigns_status_dict
+  if not status then
+    return ""
+  end
+
+  local out = {}
+  for _, part in ipairs(git_parts) do
+    local count = status[part.key] or 0
+    if count > 0 then
+      table.insert(
+        out,
+        "%#" .. icon_hl(part.group, selected) .. "#" .. part.sign .. count
+      )
+    end
+  end
+
+  if #out == 0 then
+    return ""
+  end
+  return " " .. table.concat(out, " ") .. base
+end
+
 function TablineClick(buf)
   if vim.api.nvim_buf_is_valid(buf) then
     vim.api.nvim_set_current_buf(buf)
@@ -44,6 +73,7 @@ function Tabline()
           .. " "
           .. icon
           .. name
+          .. git_status(buf, selected, base)
           .. modified
           .. " %X"
       )
@@ -54,6 +84,12 @@ function Tabline()
 end
 
 vim.o.tabline = "%!v:lua.Tabline()"
+
+vim.api.nvim_create_autocmd("User", {
+  pattern = "GitSignsUpdate",
+  group = vim.api.nvim_create_augroup("TablineGit", { clear = true }),
+  command = "redrawtabline",
+})
 
 vim.keymap.set("n", "H", "<cmd>bprevious<cr>", { desc = "Previous Buffer" })
 vim.keymap.set("n", "L", "<cmd>bnext<cr>", { desc = "Next Buffer" })

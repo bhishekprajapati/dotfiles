@@ -16,6 +16,7 @@ return DefineLoaderSpec({
       { "<leader>b", group = "Buffer" },
       { "<leader>c", group = "Code" },
       { "<leader>d", group = "Diagnostics" },
+      { "<leader>h", group = "Git" },
       { "<leader>l", group = "LSP" },
       { "gr", group = "LSP" },
     })
