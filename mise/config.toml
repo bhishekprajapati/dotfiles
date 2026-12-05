@@ -11,7 +11,7 @@ stylua = "2.6.0"
 "github:neovim/neovim" = "0.12.6"
 "github:nushell/nufmt" = "latest"
 
-rust = "stable"
+rust = { version = "stable", components = "rust-analyzer" }
 "cargo:nu" = "latest"
 
 
@@ -25,4 +25,3 @@ postinstall = "pnpm -v || npm i -g pnpm"
 
 [settings]
 lockfile = true
-locked = true

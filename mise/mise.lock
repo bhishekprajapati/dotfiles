@@ -491,6 +491,9 @@ version = "stable"
 backend = "core:rust"
 specifiers = ["stable"]
 
+[tools.rust.options]
+components = "rust-analyzer"
+
 [[tools.starship]]
 version = "1.27.0"
 backend = "aqua:starship/starship"
