@@ -22,5 +22,13 @@ return DefineLoaderSpec({
     vim.keymap.set("n", "  ", function()
       require("fff").find_files()
     end, { desc = "Find files" })
+
+    vim.keymap.set("n", "<leader>/", function()
+      require("fff").live_grep()
+    end, { desc = "Search Text in Files" })
+
+    vim.keymap.set({ "n", "x" }, "<leader>*", function()
+      require("fff").live_grep_under_cursor()
+    end, { desc = "Search Word Under Cursor" })
   end,
 })
