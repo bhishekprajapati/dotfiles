@@ -22,4 +22,4 @@ for _, dir in ipairs({ "plugins", "colorschemes" }) do
   )
 end
 
-vim.cmd.colorscheme("catppuccin")
+vim.cmd.colorscheme("github_dark_default")
