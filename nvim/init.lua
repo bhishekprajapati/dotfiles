@@ -2,6 +2,7 @@ require("globals")
 require("options")
 require("keybinds")
 require("diagnostics")
+require("tabline")
 
 require("utils").loader(
   vim.fn.stdpath("config") .. "/lua/autocmds",
