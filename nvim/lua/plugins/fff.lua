@@ -14,6 +14,14 @@ return DefineLoaderSpec({
       end,
     })
 
+    require("fff.download").ensure_downloaded({}, function(ok, err)
+      if not ok then
+        vim.schedule(function()
+          vim.notify("fff: " .. tostring(err), vim.log.levels.ERROR)
+        end)
+      end
+    end)
+
     vim.g.fff = {
       lazy_sync = true,
       debug = { enabled = true, show_scores = true },
