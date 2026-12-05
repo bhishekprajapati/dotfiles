@@ -23,3 +23,30 @@ Keep waybar running until the AGS bar fully replaces it.
 
 - [ ] Replace mako with AGS notifications (AstalNotifd); stop and remove mako first
 - [ ] Replace rofi launcher and wallpaper picker with AGS (AstalApps)
+
+## Neovim
+
+One item at a time. Understand each change before moving on.
+
+### Study the current setup first
+
+- [ ] `init.lua` and `lua/utils.lua`: how `DefineLoaderSpec` and `vim.pack` load plugins
+- [ ] `lua/options.lua`, `lua/keybinds.lua`, `lua/diagnostics.lua`
+- [ ] `lua/plugins/nvim-lspconfig.lua`: LSP setup, completion, `gd`, `K`, built-in `gr*` keys
+- [ ] `lua/autocmds/`: theme-proof highlights and LSP progress in the statusline
+- [ ] `lua/tabline.lua`: buffer tabline, icons, git status
+- [ ] Plugins: fff, oil, nvim-tree, aerial, gitsigns, noice, which-key
+- [ ] Practice gitsigns keys: `]h` `[h` `<leader>hp` `<leader>hs` `<leader>hr` `<leader>hb`
+- [ ] Practice outline keys: `gO`, `Ctrl-j`/`Ctrl-k`, `zM`/`zR`, `{`/`}`, `[[`/`]]`
+- [ ] Practice built-ins: `gcc`/`gc` comments, `Ctrl-o`/`Ctrl-i` jumps, `:packadd nvim.undotree`
+
+### New features
+
+- [ ] Project-wide search and replace (grug-far.nvim)
+- [ ] Terminal toggle with built-in `:terminal` for `cargo run`, tests, git
+- [ ] Session restore per project with built-in `:mksession`
+- [ ] Full diff and file history view (diffview.nvim)
+- [ ] Code-aware selections like `vaf`, `vac` (nvim-treesitter-textobjects)
+- [ ] Fast jumping to any visible spot (flash.nvim)
+- [ ] Auto pairs and surround (mini.pairs, mini.surround)
+- [ ] Maybe: `{`/`}` in code jump between functions via aerial
