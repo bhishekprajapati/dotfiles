@@ -4,6 +4,6 @@
   "diagnostics.globals": ["vim"],
   "workspace.checkThirdParty": false,
   "workspace.library": [
-    "/usr/share/nvim/runtime/lua"
+    "~/.local/share/mise/installs/github-neovim-neovim/global/share/nvim/runtime/lua"
   ]
 }

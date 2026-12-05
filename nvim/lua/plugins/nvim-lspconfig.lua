@@ -30,10 +30,18 @@ return DefineLoaderSpec({
       "cssls",
       "html",
       "hyprls",
+      "rust_analyzer",
     })
 
     vim.keymap.set("i", "<C-Space>", function()
       vim.lsp.completion.get()
     end)
+
+    vim.keymap.set(
+      "n",
+      "<leader>lr",
+      "<cmd>lsp restart<cr>",
+      { desc = "Restart LSP" }
+    )
   end,
 })
