@@ -5,6 +5,7 @@ local colors = {
   TabLineSel = { fg = "#e6edf3", bg = "#21262d", bold = true },
   TabLine = { fg = "#7d8590", bg = "#0d1117" },
   TabLineFill = { bg = "#0d1117" },
+  YankHighlight = { bg = "#264f78" },
 }
 
 local function apply()
