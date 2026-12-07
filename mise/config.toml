@@ -11,7 +11,7 @@ stylua = "2.6.0"
 "github:neovim/neovim" = "0.12.6"
 "github:nushell/nufmt" = "latest"
 
-rust = { version = "stable", components = "rust-analyzer" }
+rust = { version = "stable", components = "rust-analyzer,clippy" }
 "cargo:nu" = "latest"
 
 

@@ -28,6 +28,14 @@ return DefineLoaderSpec({
 
     vim.opt.completeopt = { "menu", "menuone", "noinsert" }
 
+    vim.lsp.config("rust_analyzer", {
+      settings = {
+        ["rust-analyzer"] = {
+          check = { command = "clippy" },
+        },
+      },
+    })
+
     vim.lsp.enable({
       "jsonls",
       "tsc",
