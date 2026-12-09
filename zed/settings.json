@@ -41,6 +41,7 @@
     "rumdl": true,
     "git-firefly": true,
     "github-theme": true,
+    "github-dark-default": true,
     "colored-zed-icons-theme": true
   },
 
@@ -54,9 +55,9 @@
   "buffer_font_size": 16,
 
   "theme": {
-    "mode": "system",
+    "mode": "dark",
     "light": "Ayu Light",
-    "dark": "GitHub Dark"
+    "dark": "GitHub Dark Default"
   },
 
   "vim": {
@@ -94,7 +95,7 @@
   "seed_search_query_from_cursor": "always",
 
   "theme_overrides": {
-    "GitHub Dark": {
+    "GitHub Dark Default": {
       "players": [
         {
           "cursor": "#FFFFFF"
