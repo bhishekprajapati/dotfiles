@@ -47,7 +47,7 @@
 
   "icon_theme": {
     "mode": "system",
-    "light": "Zed (Default)",
+    "light": "VSCode Icons for Zed (Dark Official Icons)",
     "dark": "Colored Zed Icons Theme Dark"
   },
 
@@ -96,6 +96,14 @@
 
   "theme_overrides": {
     "GitHub Dark Default": {
+      "background.appearance": "blurred",
+      "background": "#0d1117d9",
+      "editor.background": "#00000000",
+      "editor.gutter.background": "#00000000",
+      "scrollbar.track.background": "#00000000",
+      "tab.active_background": "#00000000",
+      "terminal.background": "#00000000",
+      "toolbar.background": "#00000000",
       "players": [
         {
           "cursor": "#FFFFFF"
