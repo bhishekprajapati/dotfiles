@@ -1,0 +1,11 @@
+# Global Neovide config: ~/.config/neovide/config.toml
+# Runtime options, including 90% opacity, live in nvim/lua/options.lua.
+frame = "full"
+idle = true
+vsync = true
+
+[font]
+normal = ["JetBrainsMono Nerd Font"]
+size = 14.0
+hinting = "full"
+edging = "antialias"
