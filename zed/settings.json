@@ -94,6 +94,12 @@
     }
   },
 
+  "indent_guides": {
+    "enabled": true,
+    "coloring": "indent_aware",
+    "active_line_width": 2
+  },
+
   "text_rendering_mode": "grayscale",
   "seed_search_query_from_cursor": "always",
 
@@ -105,6 +111,14 @@
       "editor.gutter.background": "#00000000",
       "scrollbar.track.background": "#00000000",
       "tab.active_background": "#21262d",
+      "accents": [
+        "#ff7b72",
+        "#d29922",
+        "#79c0ff",
+        "#ffa657",
+        "#7ee787",
+        "#d2a8ff"
+      ],
       "players": [
         {
           "cursor": "#FFFFFF"
