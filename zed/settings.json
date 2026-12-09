@@ -80,6 +80,9 @@
   "buffer_font_weight": 400,
 
   "terminal": {
+    "shell": {
+      "program": "nu"
+    },
     "font_family": "JetBrainsMono Nerd Font",
     "font_size": 16,
     "font_weight": 400
@@ -101,7 +104,7 @@
       "editor.background": "#00000000",
       "editor.gutter.background": "#00000000",
       "scrollbar.track.background": "#00000000",
-      "tab.active_background": "#00000000",
+      "tab.active_background": "#21262d",
       "terminal.background": "#00000000",
       "toolbar.background": "#00000000",
       "players": [
