@@ -5,8 +5,8 @@
     "bindings": {
       "space space": "file_finder::Toggle",
       "space /": ["pane::DeploySearch", { "query": "" }],
-      "space e": "pane::RevealInProjectPanel",
-      "space s": "project_panel::ToggleFocus",
+      "space shift-e": "pane::RevealInProjectPanel",
+      "space e": "project_panel::ToggleFocus",
       "space |": "pane::SplitLeft",
       "space -": "pane::SplitUp",
       "space b d": "pane::CloseActiveItem",
@@ -29,7 +29,7 @@
     "bindings": {
       "space space": "file_finder::Toggle",
       "space /": ["pane::DeploySearch", { "query": "" }],
-      "space s": "project_panel::ToggleFocus",
+      "space e": "project_panel::ToggleFocus",
       "space t": "terminal_panel::ToggleFocus",
       "space g": "git_panel::ToggleFocus",
       "space :": "command_palette::Toggle",
@@ -109,7 +109,7 @@
   {
     "context": "ProjectPanel && not_editing",
     "bindings": {
-      "space s": "workspace::ToggleLeftDock",
+      "space e": "workspace::ToggleLeftDock",
       "a": "project_panel::NewFile",
       "shift-a": "project_panel::NewDirectory",
       "r": "project_panel::Rename",
