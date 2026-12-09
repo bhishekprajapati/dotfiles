@@ -1,6 +1,6 @@
 ---@type { [1]: string|string[], [2]: string, [3]: string|function, [4]: vim.keymap.set.Opts? }[]
 local map = {
-  { "n", "<leader>e", vim.cmd.Ex, { desc = "Open File Explorer" } },
+  { "n", "<leader>s", vim.cmd.Ex, { desc = "Open File Explorer" } },
   { "n", "<C-s>", "<cmd>write<cr>", { desc = "Save Buffer" } },
   { "i", "<C-s>", "<Esc><cmd>write<cr>", { desc = "Save Buffer" } },
   { "i", "jj", "<Esc>", { desc = "Switch to Normal Mode" } },
