@@ -51,6 +51,10 @@
     "dark": "Colored Zed Icons Theme Dark"
   },
 
+  "title_bar": {
+    "show_sign_in": false
+  },
+
   "ui_font_size": 16,
   "buffer_font_size": 18,
 
