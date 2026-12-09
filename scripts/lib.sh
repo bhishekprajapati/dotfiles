@@ -169,6 +169,25 @@ install_system_file() {
   ok "$dest installed"
 }
 
+link_config() {
+  local src dest=$2
+  src=$(realpath "$1")
+  if [[ -L $dest && $(readlink "$dest") == "$src" ]]; then
+    skip "$dest already linked"
+    return
+  fi
+  if [[ -e $dest || -L $dest ]]; then
+    local backup
+    backup="$dest.bak.$(date +%Y%m%d%H%M%S)"
+    warn "Moving existing $dest to $backup"
+    mv "$dest" "$backup"
+  fi
+  step "Linking $dest"
+  mkdir -p "$(dirname "$dest")"
+  ln -s "$src" "$dest"
+  ok "$dest linked"
+}
+
 enable_service() {
   if systemctl is-enabled --quiet "$1" 2>/dev/null; then
     skip "$1 already enabled"

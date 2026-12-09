@@ -19,6 +19,7 @@ install_repo \
   mako \
   waybar \
   nautilus \
+  zed \
   grim \
   slurp \
   wl-clipboard \
@@ -35,6 +36,8 @@ install_aur \
 install_system_file "$root/sddm/theme.conf" /etc/sddm.conf.d/theme.conf
 install_system_file "$root/sddm/astronaut.conf.user" \
   /usr/share/sddm/themes/sddm-astronaut-theme/Themes/astronaut.conf.user
+
+link_config "$root/zed" "$HOME/.config/zed"
 
 enable_service sddm
 
