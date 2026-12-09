@@ -1,0 +1,135 @@
+[
+  {
+    "context": "(Editor && VimControl && vim_mode == normal && vim_operator == none && !menu) || (ProjectPanel && not_editing) || (OutlinePanel && not_editing) || (GitPanel && ChangesList && !Editor)",
+
+    "bindings": {
+      "space space": "file_finder::Toggle",
+      "space /": ["pane::DeploySearch", { "query": "" }],
+      "space e": "pane::RevealInProjectPanel",
+      "space s": "project_panel::ToggleFocus",
+      "space |": "pane::SplitLeft",
+      "space -": "pane::SplitUp",
+      "space b d": "pane::CloseActiveItem",
+      "shift-h": "pane::ActivatePreviousItem",
+      "shift-l": "pane::ActivateNextItem",
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-j": "workspace::ActivatePaneDown",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-l": "workspace::ActivatePaneRight",
+      "g shift-o": "outline_panel::ToggleFocus",
+      "space ?": "zed::OpenKeymap",
+      "space :": "command_palette::Toggle",
+      "space t": "terminal_panel::ToggleFocus",
+      "space g": "git_panel::ToggleFocus"
+    }
+  },
+
+  {
+    "context": "Editor && VimControl && vim_mode == normal && vim_operator == none && !menu",
+    "bindings": {
+      "ctrl-s": "workspace::Save",
+      "space y": ["workspace::SendKeystrokes", "\" + y"],
+      "space shift-y": ["workspace::SendKeystrokes", "\" + y y"],
+      "space p": ["workspace::SendKeystrokes", "\" + p"],
+      "space *": "pane::DeploySearch",
+      "g d": "editor::GoToDefinition",
+      "g shift-d": "editor::GoToDeclaration",
+      "shift-k": "editor::Hover",
+      "g r a": "editor::ToggleCodeActions",
+      "g r n": "editor::Rename",
+      "g r r": "editor::FindAllReferences",
+      "g r i": "editor::GoToImplementation",
+      "g r t": "editor::GoToTypeDefinition",
+      "space c f": "editor::ToggleCodeActions",
+      "space l r": "editor::RestartLanguageServer",
+      "space d d": "editor::ToggleDiagnostics",
+      "space d q": "diagnostics::Deploy",
+      "space d l": "editor::ToggleInlineDiagnostics",
+      "] h": "editor::GoToHunk",
+      "[ h": "editor::GoToPreviousHunk",
+      "space h s": "git::ToggleStaged",
+      "space h r": "git::Restore",
+      "space h shift-s": "git::StageFile",
+      "space h shift-r": "git::RestoreFile",
+      "space h p": "editor::ToggleSelectedDiffHunks",
+      "space h b": "editor::BlameHover",
+      "space h shift-b": "git::Blame",
+      "space h d": "git::Diff",
+      "space h q": "git::Diff"
+    }
+  },
+
+  {
+    "context": "Editor && VimControl && vim_mode == visual && !menu",
+    "bindings": {
+      "space y": ["workspace::SendKeystrokes", "\" + y"],
+      "space p": ["workspace::SendKeystrokes", "\" + p"],
+      "space *": "pane::DeploySearch",
+      "space h s": "git::ToggleStaged",
+      "space h r": "git::Restore"
+    }
+  },
+
+  {
+    "context": "Editor && vim_mode == insert",
+    "bindings": {
+      "j j": "vim::NormalBefore",
+      "ctrl-s": ["workspace::SendKeystrokes", "escape ctrl-s"],
+      "ctrl-space": "editor::ShowCompletions"
+    }
+  },
+
+  {
+    "context": "Picker || menu",
+    "bindings": {
+      "ctrl-j": "menu::SelectNext",
+      "ctrl-k": "menu::SelectPrevious",
+      "ctrl-n": "menu::SelectNext",
+      "ctrl-p": "menu::SelectPrevious"
+    }
+  },
+
+  {
+    "context": "ProjectPanel && not_editing",
+    "bindings": {
+      "space s": "workspace::ToggleLeftDock",
+      "a": "project_panel::NewFile",
+      "shift-a": "project_panel::NewDirectory",
+      "r": "project_panel::Rename",
+      "d": "project_panel::Delete",
+      "x": "project_panel::Cut",
+      "c": "project_panel::Copy",
+      "p": "project_panel::Paste",
+      "o": "project_panel::OpenPermanent",
+      "enter": "project_panel::OpenPermanent",
+      "ctrl-v": "project_panel::OpenSplitVertical",
+      "ctrl-x": "project_panel::OpenSplitHorizontal",
+      "escape": "editor::ToggleFocus",
+      "q": "workspace::ToggleLeftDock"
+    }
+  },
+
+  {
+    "context": "OutlinePanel && not_editing",
+    "bindings": {
+      "escape": "editor::ToggleFocus",
+      "q": "outline_panel::ToggleFocus"
+    }
+  },
+
+  {
+    "context": "Terminal",
+    "bindings": {
+      "ctrl-w h": "workspace::ActivatePaneLeft",
+      "ctrl-w j": "workspace::ActivatePaneDown",
+      "ctrl-w k": "workspace::ActivatePaneUp",
+      "ctrl-w l": "workspace::ActivatePaneRight",
+      "ctrl-w w": "workspace::ActivateNextPane",
+      "ctrl-w p": "workspace::ActivatePreviousPane",
+      "ctrl-w v": "pane::SplitLeft",
+      "ctrl-w s": "pane::SplitUp",
+      "ctrl-w q": "pane::CloseActiveItem",
+      "ctrl-\\ ctrl-n": "editor::ToggleFocus"
+    }
+  }
+]

@@ -1,0 +1,75 @@
+{
+  "cli_default_open_behavior": "existing_window",
+  "vim_mode": true,
+
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false
+  },
+
+  "icon_theme": {
+    "mode": "system",
+    "light": "Zed (Default)",
+    "dark": "Colored Zed Icons Theme Dark"
+  },
+
+  "ui_font_size": 16,
+  "buffer_font_size": 16,
+
+  "theme": {
+    "mode": "system",
+    "light": "Ayu Light",
+    "dark": "GitHub Dark"
+  },
+
+  "vim": {
+    "default_mode": "normal",
+    "use_system_clipboard": "never",
+    "toggle_relative_line_numbers": false
+  },
+
+  "relative_line_numbers": "enabled",
+
+  "project_panel": {
+    "dock": "left"
+  },
+
+  "vertical_scroll_margin": 6,
+  "tab_size": 2,
+  "hard_tabs": false,
+  "buffer_font_family": "JetBrainsMono Nerd Font",
+  "ui_font_family": "JetBrainsMono Nerd Font",
+  "buffer_font_weight": 400,
+
+  "terminal": {
+    "font_family": "JetBrainsMono Nerd Font",
+    "font_size": 16,
+    "font_weight": 400
+  },
+
+  "diagnostics": {
+    "inline": {
+      "enabled": true
+    }
+  },
+
+  "text_rendering_mode": "grayscale",
+  "seed_search_query_from_cursor": "always",
+
+  "theme_overrides": {
+    "GitHub Dark": {
+      "players": [
+        {
+          "cursor": "#FFFFFF"
+        }
+      ]
+    },
+    "Ayu Light": {
+      "players": [
+        {
+          "cursor": "#FFFFFF"
+        }
+      ]
+    }
+  }
+}
