@@ -25,6 +25,23 @@
   },
 
   {
+    "context": "EmptyPane || SharedScreen || Welcome || Onboarding",
+    "bindings": {
+      "space space": "file_finder::Toggle",
+      "space /": ["pane::DeploySearch", { "query": "" }],
+      "space s": "project_panel::ToggleFocus",
+      "space t": "terminal_panel::ToggleFocus",
+      "space g": "git_panel::ToggleFocus",
+      "space :": "command_palette::Toggle",
+      "space ?": "zed::OpenKeymap",
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-j": "workspace::ActivatePaneDown",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-l": "workspace::ActivatePaneRight"
+    }
+  },
+
+  {
     "context": "Editor && VimControl && vim_mode == normal && vim_operator == none && !menu",
     "bindings": {
       "ctrl-s": "workspace::Save",
