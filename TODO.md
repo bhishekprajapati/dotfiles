@@ -4,7 +4,7 @@
 
 Keep waybar running until the AGS bar fully replaces it.
 
-- [ ] Install AGS and the Astal libraries (add them to `scripts/hyprland.sh`)
+- [ ] Install AGS and the Astal libraries (add them to `setup.nu`)
 - [ ] Create `ags/` in dotfiles and symlink it to `~/.config/ags`
 - [ ] Build the bar with the same modules as waybar
   - [ ] Workspaces (AstalHyprland), scroll to switch
@@ -17,7 +17,7 @@ Keep waybar running until the AGS bar fully replaces it.
 - [ ] Reload AGS styles from `hypr/scripts/wallpaper.sh` on wallpaper change
 - [ ] Add a blur `layer_rule` for the AGS bar namespace in `hypr/conf/layers.lua`
 - [ ] Swap `waybar` for `ags run` in `hypr/conf/autostart.lua`
-- [ ] Remove waybar: `waybar/`, its wallust template and toml entry, the blur rule, and the package in `scripts/hyprland.sh`
+- [ ] Remove waybar: `waybar/`, its wallust template and toml entry, the blur rule, and the package in `setup.nu`
 
 ## Later
 

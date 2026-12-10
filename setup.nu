@@ -1,0 +1,135 @@
+#!/usr/bin/env nu
+
+def main [] {
+  let ROOT_DIR = pwd
+  let CONFIG_DIR = $env.XDG_CONFIG_HOME? | default ($env.HOME | path join ".config")
+  mkdir $CONFIG_DIR
+
+  print "Installing base packages..."
+  (
+    sudo pacman -S --needed --noconfirm
+      base-devel
+      git
+      mise
+      curl
+      wget
+      ca-certificates
+      openssl
+      sudo
+      which
+      unzip
+      zip
+      tar
+      gzip
+      zstd
+      file
+      less
+      usbutils
+      networkmanager
+      mesa
+      vulkan-intel
+      intel-media-driver
+      pipewire
+      pipewire-alsa
+      pipewire-pulse
+      pipewire-jack
+      wireplumber
+      bluez-utils
+      noto-fonts
+      noto-fonts-emoji
+      ttf-dejavu
+      ttf-jetbrains-mono-nerd
+      out> /dev/null
+  )
+  print "Core packages installed!"
+
+  print "Installing desktop core..."
+  (
+    sudo pacman -S --needed --noconfirm
+      hyprland
+      hyprpaper
+      xdg-desktop-portal-hyprland
+      xdg-desktop-portal-gtk
+      polkit
+      qt5-wayland
+      qt6-wayland
+      sddm
+      kitty
+      rofi
+      mako
+      waybar
+      nautilus
+      zed
+      grim
+      slurp
+      wl-clipboard
+      brightnessctl
+      playerctl
+      pavucontrol
+      network-manager-applet
+      imagemagick
+      hyprsunset
+      out> /dev/null
+  )
+  print "Done!"
+
+  if (which yay | is-empty) {
+    print "Building yay from AUR..."
+    let tmp = mktemp -d
+    git clone --quiet --depth 1 https://aur.archlinux.org/yay-bin.git $tmp
+    cd $tmp
+    makepkg -si --needed --noconfirm out> /dev/null
+    cd $ROOT_DIR
+    rm -rf $tmp
+    print "yay installed!"
+  }
+
+  print "Installing AUR packages..."
+  (
+    yay -S --needed --noconfirm
+      sddm-astronaut-theme
+      out> /dev/null
+  )
+  print "AUR packages installed!"
+
+  print "Installing sddm theme..."
+  sudo install -Dm644 ([$ROOT_DIR sddm theme.conf] | path join) /etc/sddm.conf.d/theme.conf
+  (
+    sudo install -Dm644
+      ([$ROOT_DIR sddm astronaut.conf.user] | path join)
+      /usr/share/sddm/themes/sddm-astronaut-theme/Themes/astronaut.conf.user
+  )
+  print "sddm theme installed!"
+
+  print "Enabling services..."
+  sudo systemctl enable --quiet NetworkManager sddm
+  print "Services enabled!"
+
+  print "Creating symlinks for config files..."
+  for config_name in [
+    "btop"
+    "hypr"
+    "kitty"
+    "mako"
+    "mise"
+    "neovide"
+    "nushell"
+    "nvim"
+    "rofi"
+    "wallust"
+    "waybar"
+    "zed"
+  ] {
+    let target = [$ROOT_DIR $config_name] | path join
+    let link = [$CONFIG_DIR $config_name] | path join
+
+    if ($link | path exists) {
+      print $"Config for ($config_name) already exists..."
+      let path_to_bak = [$CONFIG_DIR $"bak.($config_name).(date now | into int)"] | path join
+      print $"Backing up config ($config_name) at ($path_to_bak)"
+      mv $link $path_to_bak
+    }
+
+    ln -s $target $link
+  }
+}

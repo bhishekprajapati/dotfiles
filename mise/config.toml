@@ -14,8 +14,6 @@ luau = "0.749"
 "github:nushell/nufmt" = "latest"
 
 rust = { version = "stable", components = "rust-analyzer,clippy" }
-"cargo:nu" = "latest"
-
 
 "npm:typescript" = "latest"
 "npm:vscode-langservers-extracted" = "latest"
