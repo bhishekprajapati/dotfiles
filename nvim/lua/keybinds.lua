@@ -48,6 +48,13 @@ local map = {
   { "n", "<C-j>", "<C-w>j", { desc = "Focus Lower Window" } },
   { "n", "<C-k>", "<C-w>k", { desc = "Focus Upper Window" } },
   { "n", "<C-l>", "<C-w>l", { desc = "Focus Right Window" } },
+
+  { "n", "<A-j>", "<cmd>move .+1<cr>==", { desc = "Move Line Down" } },
+  { "n", "<A-k>", "<cmd>move .-2<cr>==", { desc = "Move Line Up" } },
+  { "x", "<A-j>", ":move '>+1<cr>gv=gv", { desc = "Move Selection Down" } },
+  { "x", "<A-k>", ":move '<-2<cr>gv=gv", { desc = "Move Selection Up" } },
+  { "i", "<A-j>", "<Esc><cmd>move .+1<cr>==gi", { desc = "Move Line Down" } },
+  { "i", "<A-k>", "<Esc><cmd>move .-2<cr>==gi", { desc = "Move Line Up" } },
 }
 
 for _, bind in ipairs(map) do
