@@ -45,6 +45,8 @@
     "context": "Editor && VimControl && vim_mode == normal && vim_operator == none && !menu",
     "bindings": {
       "ctrl-s": "workspace::Save",
+      "alt-j": "editor::MoveLineDown",
+      "alt-k": "editor::MoveLineUp",
       "space y": ["workspace::SendKeystrokes", "\" + y"],
       "space shift-y": ["workspace::SendKeystrokes", "\" + y y"],
       "space p": ["workspace::SendKeystrokes", "\" + p"],
@@ -79,6 +81,8 @@
   {
     "context": "Editor && VimControl && vim_mode == visual && !menu",
     "bindings": {
+      "alt-j": "editor::MoveLineDown",
+      "alt-k": "editor::MoveLineUp",
       "space y": ["workspace::SendKeystrokes", "\" + y"],
       "space p": ["workspace::SendKeystrokes", "\" + p"],
       "space *": "pane::DeploySearch",
@@ -92,7 +96,9 @@
     "bindings": {
       "j j": "vim::NormalBefore",
       "ctrl-s": ["workspace::SendKeystrokes", "escape ctrl-s"],
-      "ctrl-space": "editor::ShowCompletions"
+      "ctrl-space": "editor::ShowCompletions",
+      "alt-j": "editor::MoveLineDown",
+      "alt-k": "editor::MoveLineUp"
     }
   },
 
