@@ -6,7 +6,15 @@ state="${XDG_STATE_HOME:-$HOME/.local/state}/wallpaper"
 colors="${XDG_STATE_HOME:-$HOME/.local/state}/wallust"
 current="$state/current"
 theme="$state/theme"
+defaults="${XDG_CONFIG_HOME:-$HOME/.config}/wallust/defaults"
 export PATH="$HOME/.local/share/mise/shims:$PATH"
+
+# Copy the committed default theme into place for any color file wallust
+# hasn't generated yet, so every app starts even without wallpapers.
+seed() {
+  mkdir -p "$colors"
+  cp --update=none "$defaults"/* "$colors"/
+}
 
 list() {
   find "$dir" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.jxl' \) | sort
@@ -64,6 +72,7 @@ random() {
 
 restore() {
   local path="" source=""
+  seed
   [[ -f $current ]] && path=$(<"$current")
   if [[ -n $path && -f $path ]]; then
     set_wallpaper "$path"
@@ -83,8 +92,9 @@ case "${1:-pick}" in
 pick) pick ;;
 random) random ;;
 restore) restore ;;
+seed) seed ;;
 *)
-  echo "usage: wallpaper.sh [pick|random|restore]" >&2
+  echo "usage: wallpaper.sh [pick|random|restore|seed]" >&2
   exit 1
   ;;
 esac

@@ -188,6 +188,10 @@ def main [] {
     link-config ([$ROOT_DIR $config_name] | path join) ([$CONFIG_DIR $config_name] | path join)
   }
 
+  print "Seeding default theme colors..."
+  ^([$CONFIG_DIR hypr scripts wallpaper.sh] | path join) seed
+  print "Default theme colors seeded!"
+
   link-config ([$ROOT_DIR ".bashrc"] | path join) ([$env.HOME ".bashrc"] | path join)
 
   print "Installing mise tools..."
