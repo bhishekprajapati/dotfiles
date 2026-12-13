@@ -100,6 +100,11 @@ def main [] {
       network-manager-applet
       imagemagick
       hyprsunset
+      neovide
+      gnome-keyring
+      xdg-user-dirs
+      proton-vpn-gtk-app
+      proton-vpn-cli
       out> /dev/null
   )
   print "Done!"
@@ -119,6 +124,7 @@ def main [] {
   (
     yay -S --needed --noconfirm
       sddm-astronaut-theme
+      brave-bin
       out> /dev/null
   )
   print "AUR packages installed!"
@@ -133,7 +139,7 @@ def main [] {
   print "sddm theme installed!"
 
   print "Enabling services..."
-  sudo systemctl enable --quiet NetworkManager sddm
+  sudo systemctl enable --quiet NetworkManager sddm proton.VPN
   print "Services enabled!"
 
   print "Creating symlinks for config files..."
