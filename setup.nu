@@ -109,6 +109,26 @@ def main [] {
   )
   print "Done!"
 
+  print "Installing extra tools and apps..."
+  (
+    sudo pacman -S --needed --noconfirm
+      btop
+      fzf
+      fastfetch
+      tldr
+      duf
+      smartmontools
+      lua-language-server
+      luarocks
+      zathura
+      zathura-pdf-poppler
+      vlc
+      vlc-plugin-ffmpeg
+      firefox
+      out> /dev/null
+  )
+  print "Extra tools and apps installed!"
+
   if (which yay | is-empty) {
     print "Building yay from AUR..."
     let tmp = mktemp -d
@@ -125,6 +145,7 @@ def main [] {
     yay -S --needed --noconfirm
       sddm-astronaut-theme
       brave-bin
+      helium-browser-bin
       out> /dev/null
   )
   print "AUR packages installed!"
