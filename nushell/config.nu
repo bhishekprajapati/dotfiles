@@ -1,10 +1,6 @@
 use std/config *
 source ./aliases.nu
 
-source ./tools/mise.nu
-source ./tools/zoxide.nu
-source ./tools/starship.nu
-
 source ~/.config/nushell/themes/nebula.nu
 
 $env.config.hooks.env_change.PWD = $env.config.hooks.env_change.PWD? | default []
