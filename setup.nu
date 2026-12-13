@@ -1,5 +1,24 @@
 #!/usr/bin/env nu
 
+# Symlink `link` -> `target`, backing up whatever was there before.
+# Re-running is a no-op when the link already points at `target`.
+def link-config [target: path, link: path] {
+  if ($link | path type) == null {
+    ln -s $target $link
+    return
+  }
+
+  if ($link | path expand) == ($target | path expand) {
+    print $"($link) is already linked, skipping"
+    return
+  }
+
+  let path_to_bak = $"($link).bak.(date now | into int)"
+  print $"Backing up existing ($link) at ($path_to_bak)"
+  mv $link $path_to_bak
+  ln -s $target $link
+}
+
 def main [] {
   let ROOT_DIR = $env.FILE_PWD
   let CONFIG_DIR = $env.XDG_CONFIG_HOME? | default ($env.HOME | path join ".config")
@@ -120,16 +139,6 @@ def main [] {
     "waybar"
     "zed"
   ] {
-    let target = [$ROOT_DIR $config_name] | path join
-    let link = [$CONFIG_DIR $config_name] | path join
-
-    if ($link | path exists) {
-      print $"Config for ($config_name) already exists..."
-      let path_to_bak = [$CONFIG_DIR $"bak.($config_name).(date now | into int)"] | path join
-      print $"Backing up config ($config_name) at ($path_to_bak)"
-      mv $link $path_to_bak
-    }
-
-    ln -s $target $link
+    link-config ([$ROOT_DIR $config_name] | path join) ([$CONFIG_DIR $config_name] | path join)
   }
 }
