@@ -1,7 +1,7 @@
 #!/usr/bin/env nu
 
 def main [] {
-  let ROOT_DIR = pwd
+  let ROOT_DIR = $env.FILE_PWD
   let CONFIG_DIR = $env.XDG_CONFIG_HOME? | default ($env.HOME | path join ".config")
   mkdir $CONFIG_DIR
 

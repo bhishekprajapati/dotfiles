@@ -9,6 +9,8 @@ echo "Installing nushell..."
 sudo pacman -S --needed --noconfirm nushell >/dev/null
 echo "Nushell installed successfully!"
 
-chmod +x setup.nu
+ROOT_DIR="$(dirname "$(realpath "$0")")"
+
+chmod +x "$ROOT_DIR/setup.nu"
 echo "Setting up hyprland desktop..."
-./setup.nu
+"$ROOT_DIR/setup.nu"
