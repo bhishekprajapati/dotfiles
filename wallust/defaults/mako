@@ -1,0 +1,4 @@
+background-color=#292137
+text-color=#DFD4F3
+progress-color=over #A485DD55
+format=<b><span color="#A485DD">%s</span></b>\n%b

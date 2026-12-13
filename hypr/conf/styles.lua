@@ -1,7 +1,9 @@
 local ok, colors =
   pcall(dofile, os.getenv("HOME") .. "/.local/state/wallust/hypr.lua")
 if not ok then
-  colors = { accent = "d946ef", background = "1a1a1a" }
+  local config_dir = os.getenv("XDG_CONFIG_HOME")
+    or (os.getenv("HOME") .. "/.config")
+  colors = dofile(config_dir .. "/wallust/defaults/hypr.lua")
 end
 
 hl.config({
