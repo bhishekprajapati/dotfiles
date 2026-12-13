@@ -46,8 +46,6 @@ def main [] {
       usbutils
       networkmanager
       mesa
-      vulkan-intel
-      intel-media-driver
       pipewire
       pipewire-alsa
       pipewire-pulse
@@ -61,6 +59,20 @@ def main [] {
       out> /dev/null
   )
   print "Core packages installed!"
+
+  print "Installing GPU drivers..."
+  let gpu_vendors = glob --follow-symlinks /sys/class/drm/card*/device/vendor | each { open --raw $in | str trim } | uniq
+  if "0x8086" in $gpu_vendors {
+    sudo pacman -S --needed --noconfirm vulkan-intel intel-media-driver out> /dev/null
+    print "Intel GPU drivers installed!"
+  }
+  if "0x1002" in $gpu_vendors {
+    sudo pacman -S --needed --noconfirm vulkan-radeon out> /dev/null
+    print "AMD GPU drivers installed!"
+  }
+  if "0x10de" in $gpu_vendors {
+    print "NVIDIA GPU found: install the right driver for your card manually (see wiki.archlinux.org/title/NVIDIA)"
+  }
 
   print "Installing desktop core..."
   (
