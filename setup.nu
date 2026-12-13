@@ -135,10 +135,13 @@ def main [] {
     "nushell"
     "nvim"
     "rofi"
+    "starship.toml"
     "wallust"
     "waybar"
     "zed"
   ] {
     link-config ([$ROOT_DIR $config_name] | path join) ([$CONFIG_DIR $config_name] | path join)
   }
+
+  link-config ([$ROOT_DIR ".bashrc"] | path join) ([$env.HOME ".bashrc"] | path join)
 }
