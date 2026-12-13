@@ -188,6 +188,17 @@ def main [] {
     link-config ([$ROOT_DIR $config_name] | path join) ([$CONFIG_DIR $config_name] | path join)
   }
 
+  print "Linking wallpapers..."
+  let wallpapers_dir = [$env.HOME Pictures wallpapers] | path join
+  mkdir $wallpapers_dir
+  for wallpaper in (ls ([$ROOT_DIR wallpapers] | path join) | get name) {
+    link-config $wallpaper ([
+      $wallpapers_dir
+      ($wallpaper | path basename)
+    ] | path join)
+  }
+  print "Wallpapers linked!"
+
   print "Seeding default theme colors..."
   ^([$CONFIG_DIR hypr scripts wallpaper.sh] | path join) seed
   print "Default theme colors seeded!"
