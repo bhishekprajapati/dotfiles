@@ -1,5 +1,5 @@
 @import "colors.css";
-@import url("file:///home/abhishek/.local/state/wallust/waybar.css");
+@import url("../../.local/state/wallust/waybar.css");
 
 * {
   font-family: "JetBrainsMono Nerd Font";
