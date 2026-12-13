@@ -129,6 +129,12 @@ def main [] {
   )
   print "Extra tools and apps installed!"
 
+  if (findmnt -no FSTYPE / | str trim) == "btrfs" {
+    print "Installing btrfs snapshot tools..."
+    sudo pacman -S --needed --noconfirm snapper snap-pac btrfs-assistant out> /dev/null
+    print "btrfs snapshot tools installed!"
+  }
+
   if (which yay | is-empty) {
     print "Building yay from AUR..."
     let tmp = mktemp -d
