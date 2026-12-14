@@ -551,6 +551,15 @@ specifiers = ["latest"]
 [tools."npm:oxfmt".provenance]
 repository = "github.com/oxc-project/oxc"
 
+[[tools."npm:pnpm"]]
+version = "12.29.0"
+aube = { path = "locks/npm-pnpm/12.29.0", digest = "sha256:182ba4bfa142a6be9efaaebef0e34e911d94bc0a616d06670b4e7b32f095d6cf" }
+backend = "npm:pnpm"
+specifiers = ["latest"]
+
+[tools."npm:pnpm".provenance]
+repository = "github.com/pnpm/pnpm"
+
 [[tools."npm:typescript"]]
 version = "7.0.2"
 aube = { path = "locks/npm-typescript/7.0.2", digest = "sha256:3d06b3b23564c68cdad7815c356edb1506fab1c42bfb8c54234134fd9650ec17" }
