@@ -1,33 +1,30 @@
 [tools]
-node = "24"
 bun = "latest"
+"cargo:wallust" = "latest"
 gh = "latest"
-stylua = "2.6.0"
-taplo = "latest"
-luau = "0.749"
-zig = "0.17"
-zls = "0.17"
-"starship" = "latest"
-"zoxide" = "latest"
-"glow" = "latest"
-
-"github:sharkdp/bat" = "latest"
 "github:neovim/neovim" = "0.12.6"
 "github:nushell/nufmt" = "latest"
-
-rust = { version = "stable", components = "rust-analyzer,clippy" }
-
-"npm:typescript" = "latest"
-"npm:vscode-langservers-extracted" = "latest"
-"npm:oxfmt" = "latest"
-"cargo:wallust" = "latest"
+"github:sharkdp/bat" = "latest"
+"glow" = "latest"
+luau = "0.749"
+node = "24"
 "npm:@anthropic-ai/claude-code" = { version = "latest", allow_builds = true }
 "npm:@openai/codex" = "latest"
+"npm:oxfmt" = "latest"
+"npm:typescript" = "latest"
+"npm:vscode-langservers-extracted" = "latest"
 pnpm = "latest"
+rust = { version = "stable", components = "rust-analyzer,clippy" }
+"starship" = "latest"
+stylua = "2.6.0"
+taplo = "latest"
+zig = "0.17"
+zls = "0.17"
+"zoxide" = "latest"
 
 [settings]
-npm.package_manager = "auto"
-minimum_release_age = "30d"
-paranoid = true
 locked_require_checksum = true
 lockfile = true
+minimum_release_age = "30d"
+npm.package_manager = "auto"
+paranoid = true

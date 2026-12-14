@@ -1,6 +1,10 @@
 local skip = { lua_ls = true }
 
-local preferred = { "oxfmt" }
+local preferred_default = { "oxfmt" }
+
+local preferred_by_ft = {
+  toml = { "taplo" },
+}
 
 local function can_format(client)
   return not skip[client.name]
@@ -68,6 +72,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
       buffer = args.buf,
       callback = function()
         local only
+        local preferred = preferred_by_ft[vim.bo[args.buf].filetype]
+          or preferred_default
         for _, name in ipairs(preferred) do
           only = vim.lsp.get_clients({ bufnr = args.buf, name = name })[1]
           if only then

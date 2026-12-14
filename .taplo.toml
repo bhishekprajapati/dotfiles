@@ -1,0 +1,5 @@
+exclude = ["nushell/nu_scripts/**"]
+
+[formatting]
+allowed_blank_lines = 1
+reorder_keys = true

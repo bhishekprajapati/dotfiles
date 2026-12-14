@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "prepare": "lefthook install",
-    "format": "stylua . && nufmt nushell && oxfmt $(git ls-files '*.toml' ':!nushell/nu_scripts')"
+    "format": "stylua . && nufmt nushell && taplo fmt"
   },
   "devDependencies": {
     "lefthook": "^2.2.2",
@@ -13,7 +13,7 @@
   "lint-staged": {
     "*.lua": "stylua",
     "{*.nu,!(nushell)/**/*.nu,nushell/{*.nu,!(nu_scripts)/**/*.nu}}": "nufmt",
-    "{*.toml,!(nushell)/**/*.toml,nushell/{*.toml,!(nu_scripts)/**/*.toml}}": "oxfmt"
+    "{*.toml,!(nushell)/**/*.toml,nushell/{*.toml,!(nu_scripts)/**/*.toml}}": "taplo fmt"
   },
   "devEngines": {
     "packageManager": {

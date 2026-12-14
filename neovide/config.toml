@@ -5,7 +5,7 @@ idle = true
 vsync = true
 
 [font]
+edging = "antialias"
+hinting = "full"
 normal = ["JetBrainsMono Nerd Font"]
 size = 14.0
-hinting = "full"
-edging = "antialias"

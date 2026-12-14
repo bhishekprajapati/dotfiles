@@ -1,11 +1,11 @@
 backend = "resized"
 color_space = "lchmixed"
-palette = "dark16"
 fallback_generator = "interpolate"
+palette = "dark16"
 
 [templates]
-kitty = { template = "kitty.conf", target = "~/.local/state/wallust/kitty.conf" }
 hypr = { template = "hypr.lua", target = "~/.local/state/wallust/hypr.lua" }
-rofi = { template = "rofi.rasi", target = "~/.local/state/wallust/rofi.rasi" }
+kitty = { template = "kitty.conf", target = "~/.local/state/wallust/kitty.conf" }
 mako = { template = "mako", target = "~/.local/state/wallust/mako" }
+rofi = { template = "rofi.rasi", target = "~/.local/state/wallust/rofi.rasi" }
 waybar = { template = "waybar.css", target = "~/.local/state/wallust/waybar.css" }
