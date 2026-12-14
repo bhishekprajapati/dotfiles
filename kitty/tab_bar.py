@@ -1,171 +1,258 @@
 # pyright: reportMissingImports=false
+import glob
+import socket
+import time
+from collections import deque
 from datetime import datetime
+
 from kitty.boss import get_boss
 from kitty.fast_data_types import Screen, add_timer, get_options
+from kitty.tab_bar import DrawData, ExtraData, TabBarData, as_rgb
 from kitty.utils import color_as_int
-from kitty.tab_bar import (
-    DrawData,
-    ExtraData,
-    Formatter,
-    TabBarData,
-    as_rgb,
-    draw_attributed_string,
-    draw_title,
-)
 
-opts = get_options()
-icon_fg = as_rgb(0xFF6A1A)  # saturated flame orange
-icon_bg = as_rgb(0x11111B)  # Catppuccin crust — deep dark bg
-bat_text_color = as_rgb(color_as_int(opts.color15))
-clock_color = as_rgb(0xCBA6F7)  # Catppuccin mauve — accent for time
-date_color  = as_rgb(0x6C7086)  # Catppuccin overlay0 — muted for date
-sep_color   = as_rgb(0x45475A)  # Catppuccin surface1 — subtle separator
-SEPARATOR_SYMBOL, SOFT_SEPARATOR_SYMBOL = ("", "")
-RIGHT_MARGIN = 1
-REFRESH_TIME = 1
-ICON = " 󰈸 "
-UNPLUGGED_ICONS = {
-    10: "",
-    20: "",
-    30: "",
-    40: "",
-    50: "",
-    60: "",
-    70: "",
-    80: "",
-    90: "",
-    100: "",
-}
-PLUGGED_ICONS = {
-    1: "",
-}
-UNPLUGGED_COLORS = {
-    15: as_rgb(color_as_int(opts.color1)),
-    16: as_rgb(color_as_int(opts.color15)),
-}
-PLUGGED_COLORS = {
-    15: as_rgb(color_as_int(opts.color1)),
-    16: as_rgb(color_as_int(opts.color6)),
-    99: as_rgb(color_as_int(opts.color6)),
-    100: as_rgb(color_as_int(opts.color2)),
-}
+SPARK = "▁▂▃▄▅▆▇█"
+HISTORY = 8
+METER = 5
+WARN = as_rgb(0xF2C14E)
+CRIT = as_rgb(0xFF4D6D)
+HOST = socket.gethostname()
 
 
-def _draw_icon(screen: Screen, index: int) -> int:
-    if index != 1:
-        return 0
-    fg, bg = screen.cursor.fg, screen.cursor.bg
-    screen.cursor.fg = icon_fg
-    screen.cursor.bg = icon_bg
-    screen.draw(ICON)
-    screen.cursor.fg, screen.cursor.bg = fg, bg
-    screen.cursor.x = len(ICON)
-    return screen.cursor.x
+def color(name: str) -> int:
+    return as_rgb(color_as_int(getattr(get_options(), name)))
 
 
-def _draw_left_status(
-    draw_data: DrawData,
-    screen: Screen,
-    tab: TabBarData,
-    before: int,
-    max_title_length: int,
-    index: int,
-    is_last: bool,
-    extra_data: ExtraData,
-) -> int:
-    if screen.cursor.x >= screen.columns - right_status_length:
-        return screen.cursor.x
-    tab_bg = screen.cursor.bg
-    tab_fg = screen.cursor.fg
-    default_bg = as_rgb(int(draw_data.default_bg))
-    if extra_data.next_tab:
-        next_tab_bg = as_rgb(draw_data.tab_bg(extra_data.next_tab))
-        needs_soft_separator = next_tab_bg == tab_bg
-    else:
-        next_tab_bg = default_bg
-        needs_soft_separator = False
-    if screen.cursor.x <= len(ICON):
-        screen.cursor.x = len(ICON)
-    screen.draw(" ")
-    screen.cursor.bg = tab_bg
-    space_for_title = screen.columns - right_status_length - screen.cursor.x - 2
-    draw_title(draw_data, screen, tab, index, min(max_title_length, max(1, space_for_title)))
-    if not needs_soft_separator:
-        screen.draw(" ")
-        screen.cursor.fg = tab_bg
-        screen.cursor.bg = next_tab_bg
-        screen.draw(SEPARATOR_SYMBOL)
-    else:
-        prev_fg = screen.cursor.fg
-        if tab_bg == tab_fg:
-            screen.cursor.fg = default_bg
-        elif tab_bg != default_bg:
-            c1 = draw_data.inactive_bg.contrast(draw_data.default_bg)
-            c2 = draw_data.inactive_bg.contrast(draw_data.inactive_fg)
-            if c1 < c2:
-                screen.cursor.fg = default_bg
-        screen.draw(" " + SOFT_SEPARATOR_SYMBOL)
-        screen.cursor.fg = prev_fg
-    end = screen.cursor.x
-    return end
+def read(path: str) -> str:
+    try:
+        with open(path) as f:
+            return f.read().strip()
+    except OSError:
+        return ""
 
 
-def _draw_right_status(screen: Screen, is_last: bool, cells: list) -> int:
-    if not is_last:
-        return 0
-    draw_attributed_string(Formatter.reset, screen)
-    screen.cursor.x = screen.columns - right_status_length
+class Stats:
+    def __init__(self) -> None:
+        self.cpu_prev = self.cpu_sample()
+        self.net_prev = self.net_sample()
+        self.stamp = time.monotonic()
+        self.cpu_history: deque[float] = deque([0.0] * HISTORY, maxlen=HISTORY)
+        self.cpu = 0.0
+        self.mem = 0.0
+        self.down = 0.0
+        self.up = 0.0
+
+    @staticmethod
+    def cpu_sample() -> tuple[int, int]:
+        fields = [int(x) for x in read("/proc/stat").splitlines()[0].split()[1:]]
+        return fields[3] + fields[4], sum(fields)
+
+    @staticmethod
+    def net_sample() -> tuple[int, int]:
+        rx = tx = 0
+        for line in read("/proc/net/dev").splitlines()[2:]:
+            name, data = line.split(":", 1)
+            if name.strip() == "lo":
+                continue
+            values = data.split()
+            rx += int(values[0])
+            tx += int(values[8])
+        return rx, tx
+
+    def update(self) -> None:
+        idle, total = self.cpu_sample()
+        d_idle, d_total = idle - self.cpu_prev[0], total - self.cpu_prev[1]
+        self.cpu_prev = (idle, total)
+        self.cpu = 0.0 if d_total <= 0 else 100 * (1 - d_idle / d_total)
+        self.cpu_history.append(self.cpu)
+
+        info = {}
+        for line in read("/proc/meminfo").splitlines():
+            key, value = line.split(":", 1)
+            info[key] = int(value.split()[0])
+        total_mem = info.get("MemTotal", 0)
+        self.mem = 0.0 if not total_mem else 100 * (1 - info.get("MemAvailable", 0) / total_mem)
+
+        rx, tx = self.net_sample()
+        now = time.monotonic()
+        elapsed = max(now - self.stamp, 1e-3)
+        self.down = (rx - self.net_prev[0]) / elapsed
+        self.up = (tx - self.net_prev[1]) / elapsed
+        self.net_prev, self.stamp = (rx, tx), now
+
+
+stats = Stats()
+timer_id = None
+hidden_marked = False
+
+
+def human(rate: float) -> str:
+    for unit in ("B", "K", "M", "G"):
+        if rate < 1024:
+            return f"{rate:4.0f}{unit}" if unit == "B" else f"{rate:4.1f}{unit}"
+        rate /= 1024
+    return f"{rate:4.1f}T"
+
+
+def level(percent: float, normal: int) -> int:
+    if percent >= 85:
+        return CRIT
+    if percent >= 60:
+        return WARN
+    return normal
+
+
+def battery() -> tuple[int, str] | None:
+    for path in sorted(glob.glob("/sys/class/power_supply/BAT*")):
+        capacity = read(f"{path}/capacity")
+        if capacity.isdigit():
+            return int(capacity), read(f"{path}/status")
+    return None
+
+
+def right_segments() -> list[tuple[int, list[tuple[int, int, str]]]]:
+    fg, muted, accent = color("foreground"), color("color8"), color("color4")
+    spark = [
+        (level(p, accent), 0, SPARK[min(int(p / 100 * len(SPARK)), len(SPARK) - 1)])
+        for p in stats.cpu_history
+    ]
+    filled = round(stats.mem / 100 * METER)
+    segments = [
+        (1, [(muted, 0, "cpu "), *spark, (level(stats.cpu, fg), 0, f" {stats.cpu:3.0f}%")]),
+        (2, [(muted, 0, "mem "), (level(stats.mem, accent), 0, "█" * filled), (muted, 0, "░" * (METER - filled)), (level(stats.mem, fg), 0, f" {stats.mem:3.0f}%")]),
+        (4, [(muted, 0, "net "), (accent, 0, f"↓{human(stats.down)}"), (muted, 0, " "), (fg, 0, f"↑{human(stats.up)}")]),
+    ]
+    bat = battery()
+    if bat is not None:
+        percent, status = bat
+        tone = CRIT if status == "Discharging" and percent <= 15 else fg
+        mark = "" if status == "Charging" else ""
+        segments.append((3, [(muted, 0, "bat "), (tone, 0, f"{percent}%"), (WARN, 0, mark)]))
+    return segments
+
+
+def clock_cells() -> list[tuple[int, int, str]]:
+    accent, bg = color("color4"), color("background")
+    now = datetime.now()
+    return [
+        (color("color8"), 0, f" {now:%a %d %b} "),
+        (accent, 0, "░▒▓"),
+        (bg, accent, f" {now:%H:%M:%S} "),
+    ]
+
+
+def layout_right(columns: int) -> list[tuple[int, int, str]]:
+    muted = color("color8")
+    segments = right_segments()
+    clock = clock_cells()
+    budget = max(columns // 2, columns - 70)
+    while True:
+        cells: list[tuple[int, int, str]] = []
+        for _, parts in segments:
+            cells.extend(parts)
+            cells.append((muted, 0, " │ "))
+        cells.extend(clock)
+        if sum(len(t) for _, _, t in cells) <= budget or not segments:
+            return cells
+        drop = max(p for p, _ in segments)
+        segments = [s for s in segments if s[0] != drop]
+
+
+def draw_cells(screen: Screen, cells: list[tuple[int, int, str]]) -> None:
+    for fg, bg, text in cells:
+        screen.cursor.fg = fg
+        screen.cursor.bg = bg
+        screen.draw(text)
     screen.cursor.fg = 0
-    for color, status in cells:
-        screen.cursor.fg = color
-        screen.draw(status)
     screen.cursor.bg = 0
-    return screen.cursor.x
 
 
-def _redraw_tab_bar(_):
+def draw_logo(screen: Screen) -> None:
+    accent, bg = color("color4"), color("background")
+    screen.cursor.bold = True
+    draw_cells(screen, [(bg, accent, f" λ {HOST} ")])
+    screen.cursor.bold = False
+    draw_cells(screen, [(accent, 0, "▓▒░ ")])
+
+
+ICONS = {
+    "nvim": "\ue7c5",
+    "vim": "\ue7c5",
+    "nu": "\uf489",
+    "bash": "\uf489",
+    "zsh": "\uf489",
+    "fish": "\uf489",
+    "sh": "\uf489",
+    "git": "\ue702",
+    "lazygit": "\ue702",
+    "python": "\ue606",
+    "python3": "\ue606",
+    "node": "\ue718",
+    "pnpm": "\ue718",
+    "npm": "\ue718",
+    "cargo": "\ue7a8",
+    "btop": "\uf080",
+    "htop": "\uf080",
+    "claude": "\U000f06a9",
+    "codex": "\U000f06a9",
+}
+SHELL_ICON = "\uf489"
+DEFAULT_ICON = "\uf120"
+
+
+def icon_for(title: str) -> str:
+    word = title.split(maxsplit=1)[0] if title.strip() else ""
+    if word.startswith(("~", "/")):
+        return SHELL_ICON
+    return ICONS.get(word.rsplit("/", 1)[-1].lower(), DEFAULT_ICON)
+
+
+def draw_label(screen: Screen, tab: TabBarData, index: int, max_title_length: int, limit: int, extra_data: ExtraData) -> None:
+    accent, bg, fg, muted = color("color4"), color("background"), color("foreground"), color("color8")
+    windows = getattr(tab, "num_window_groups", 1)
+    count = f" ×{windows}" if windows > 1 else ""
+    flag = "!" if tab.needs_attention else "*" if tab.has_activity_since_last_focus else ""
+    overhead = 10 + len(count) + len(flag)
+    space = limit - screen.cursor.x - overhead
+    if space < 1:
+        global hidden_marked
+        if not hidden_marked:
+            screen.cursor.x = max(min(screen.cursor.x, limit - 2), 0)
+            draw_cells(screen, [(WARN, 0, " …")])
+            hidden_marked = True
+        return
+    title = tab.title
+    room = max(1, min(max_title_length - overhead, space))
+    if len(title) > room:
+        title = title[: max(room - 1, 0)] + "…"
+    icon = icon_for(tab.title)
+    next_tab = getattr(extra_data, "next_tab", None)
+    if tab.is_active:
+        screen.cursor.bold = True
+        draw_cells(screen, [
+            (bg, accent, f" {index:02d} {icon} {title}{count} "),
+            (WARN, 0, flag),
+        ])
+        screen.cursor.bold = False
+        return
+    screen.cursor.bold = False
+    cells = [
+        (muted, 0, f" {index:02d} "),
+        (accent, 0, f"{icon} "),
+        (fg, 0, title),
+        (muted, 0, count),
+        (WARN, 0, flag),
+        (muted, 0, " "),
+    ]
+    if next_tab is not None and not next_tab.is_active:
+        cells.append((muted, 0, "╱"))
+    draw_cells(screen, cells)
+
+
+def _tick(_timer_id: int | None) -> None:
+    stats.update()
     tm = get_boss().active_tab_manager
     if tm is not None:
         tm.mark_tab_bar_dirty()
-
-
-def get_battery_cells() -> list:
-    try:
-        with open("/sys/class/power_supply/BAT0/status", "r") as f:
-            status = f.read()
-        with open("/sys/class/power_supply/BAT0/capacity", "r") as f:
-            percent = int(f.read())
-        if status == "Discharging\n":
-            # TODO: declare the lambda once and don't repeat the code
-            icon_color = UNPLUGGED_COLORS[
-                min(UNPLUGGED_COLORS.keys(), key=lambda x: abs(x - percent))
-            ]
-            icon = UNPLUGGED_ICONS[
-                min(UNPLUGGED_ICONS.keys(), key=lambda x: abs(x - percent))
-            ]
-        elif status == "Not charging\n":
-            icon_color = UNPLUGGED_COLORS[
-                min(UNPLUGGED_COLORS.keys(), key=lambda x: abs(x - percent))
-            ]
-            icon = PLUGGED_ICONS[
-                min(PLUGGED_ICONS.keys(), key=lambda x: abs(x - percent))
-            ]
-        else:
-            icon_color = PLUGGED_COLORS[
-                min(PLUGGED_COLORS.keys(), key=lambda x: abs(x - percent))
-            ]
-            icon = PLUGGED_ICONS[
-                min(PLUGGED_ICONS.keys(), key=lambda x: abs(x - percent))
-            ]
-        percent_cell = (bat_text_color, str(percent) + "% ")
-        icon_cell = (icon_color, icon)
-        return [percent_cell, icon_cell]
-    except FileNotFoundError:
-        return []
-
-
-timer_id = None
-right_status_length = -1
 
 
 def draw_tab(
@@ -179,36 +266,21 @@ def draw_tab(
     extra_data: ExtraData,
 ) -> int:
     global timer_id
-    global right_status_length
     if timer_id is None:
-        timer_id = add_timer(_redraw_tab_bar, REFRESH_TIME, True)
-    now = datetime.now()
-    clock = now.strftime(" %H:%M ")
-    date  = now.strftime("%a %d %b ")
-    cells = get_battery_cells()
-    if cells:
-        cells.append((sep_color, "  ·  "))
-    cells.append((clock_color, clock))
-    cells.append((sep_color, "│ "))
-    cells.append((date_color, date))
-    right_status_length = RIGHT_MARGIN
-    for cell in cells:
-        right_status_length += len(str(cell[1]))
-
-    _draw_icon(screen, index)
-    _draw_left_status(
-        draw_data,
-        screen,
-        tab,
-        before,
-        max_title_length,
-        index,
-        is_last,
-        extra_data,
-    )
-    _draw_right_status(
-        screen,
-        is_last,
-        cells,
-    )
-    return screen.cursor.x
+        timer_id = add_timer(_tick, 1.0, True)
+    right = layout_right(screen.columns)
+    right_len = sum(len(t) for _, _, t in right) + 1
+    limit = screen.columns - right_len
+    global hidden_marked
+    logo = 0
+    if index == 1:
+        hidden_marked = False
+        start = screen.cursor.x
+        draw_logo(screen)
+        logo = screen.cursor.x - start
+    draw_label(screen, tab, index, max(1, max_title_length - logo), limit, extra_data)
+    end = screen.cursor.x
+    if is_last and not getattr(extra_data, "for_layout", False):
+        screen.cursor.x = max(limit, end)
+        draw_cells(screen, right)
+    return end
