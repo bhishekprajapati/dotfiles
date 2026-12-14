@@ -21,7 +21,7 @@ rust = { version = "stable", components = "rust-analyzer,clippy" }
 "npm:vscode-langservers-extracted" = "latest"
 "npm:oxfmt" = "latest"
 "cargo:wallust" = "latest"
-"npm:@anthropic-ai/claude-code" = "latest"
+"npm:@anthropic-ai/claude-code" = { version = "latest", allow_builds = true }
 
 [hooks]
 postinstall = "pnpm -v || npm i -g pnpm"
