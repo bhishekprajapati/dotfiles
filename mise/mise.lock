@@ -18,6 +18,7 @@ url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-linux-aar
 [tools.bun."platforms.linux-x64"]
 checksum = "sha256:bf8ccbfb2b0b80159e0f9a6d15c55317add8077534dbc6130a3edb52fccb395c"
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-linux-x64.zip"
+url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/665259752"
 
 [tools.bun."platforms.linux-x64-baseline"]
 checksum = "sha256:e0446eb55995772eb9894bebae9a6be368d985a8b9271ee124486f9946eedd76"

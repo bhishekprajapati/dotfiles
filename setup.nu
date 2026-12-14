@@ -206,6 +206,6 @@ def main [] {
   link-config ([$ROOT_DIR ".bashrc"] | path join) ([$env.HOME ".bashrc"] | path join)
 
   print "Installing mise tools..."
-  mise install --yes
+  mise install --yes --locked
   print "mise tools installed!"
 }
