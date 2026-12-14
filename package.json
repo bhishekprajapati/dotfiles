@@ -12,8 +12,8 @@
   },
   "lint-staged": {
     "*.lua": "stylua",
-    "{*.nu,!(nushell)/**/*.nu,nushell/{*.nu,!(nu_scripts)/**/*.nu}}": "nufmt",
-    "{*.toml,!(nushell)/**/*.toml,nushell/{*.toml,!(nu_scripts)/**/*.toml}}": "taplo fmt"
+    "*.nu": "nufmt",
+    "*.toml": "taplo fmt"
   },
   "devEngines": {
     "packageManager": {
