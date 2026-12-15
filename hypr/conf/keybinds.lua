@@ -112,8 +112,14 @@ do -- Focus Key Binds
 end
 
 do
-  bind({ KEYS.ALT, KEYS.BRACKET_LEFT }, hl.dsp.window.move({ monitor = "l" }))
-  bind({ KEYS.ALT, KEYS.BRACKET_RIGHT }, hl.dsp.window.move({ monitor = "r" }))
+  bind(
+    { KEYS.ALT, KEYS.BRACKET_LEFT },
+    hl.dsp.workspace.move({ monitor = "l" })
+  )
+  bind(
+    { KEYS.ALT, KEYS.BRACKET_RIGHT },
+    hl.dsp.workspace.move({ monitor = "r" })
+  )
 end
 
 do -- Scratchpad Key Binds
