@@ -3,7 +3,6 @@ $env.config.show_banner = false
 $env.config.edit_mode = "vi"
 $env.config.history.path = $env.XDG_STATE_HOME? | default ($env.HOME | path join ".local/state") | path join "nushell/history.txt"
 $env.path = $env.PATH | append ($env.HOME | path join ".local/bin")
-$env.path = $env.path | prepend ($env.HOME | path join "bin")
 $env.DOCKER_HOST = $"unix://($env.XDG_RUNTIME_DIR)/docker.sock"
 
 # Tool init scripts embed machine-specific binary paths, so generate them per
