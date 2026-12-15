@@ -51,6 +51,7 @@ return DefineLoaderSpec({
       "html",
       "hyprls",
       "rust_analyzer",
+      "luau_lsp",
     })
 
     vim.keymap.set("i", "<C-Space>", function()

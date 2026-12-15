@@ -2,6 +2,7 @@
 bun = "latest"
 "cargo:wallust" = "latest"
 gh = "latest"
+"github:JohnnyMorganz/luau-lsp" = "latest"
 "github:neovim/neovim" = "0.12.6"
 "github:nushell/nufmt" = "latest"
 "github:sharkdp/bat" = "latest"

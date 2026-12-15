@@ -138,6 +138,77 @@ url = "https://github.com/cli/cli/releases/download/v2.104.0/gh_2.104.0_windows_
 url_api = "https://api.github.com/repos/cli/cli/releases/assets/740719168"
 provenance = "github-attestations"
 
+[[tools."github:JohnnyMorganz/luau-lsp"]]
+version = "1.70.1"
+backend = "github:JohnnyMorganz/luau-lsp"
+specifiers = ["latest"]
+
+[tools."github:JohnnyMorganz/luau-lsp"."platforms.linux-arm64"]
+checksum = "sha256:6062345b95124ca937b8c324b74bc3fddb1d6919ba133c58f8b17945ce1acbc2"
+url = "https://github.com/JohnnyMorganz/luau-lsp/releases/download/1.70.1/luau-lsp-linux-arm64.zip"
+url_api = "https://api.github.com/repos/JohnnyMorganz/luau-lsp/releases/assets/593449235"
+provenance = "github-attestations"
+
+[tools."github:JohnnyMorganz/luau-lsp"."platforms.linux-arm64-musl"]
+checksum = "sha256:6062345b95124ca937b8c324b74bc3fddb1d6919ba133c58f8b17945ce1acbc2"
+url = "https://github.com/JohnnyMorganz/luau-lsp/releases/download/1.70.1/luau-lsp-linux-arm64.zip"
+url_api = "https://api.github.com/repos/JohnnyMorganz/luau-lsp/releases/assets/593449235"
+provenance = "github-attestations"
+
+[tools."github:JohnnyMorganz/luau-lsp"."platforms.linux-x64"]
+checksum = "sha256:1a2ea1ae4f98f8946cefd970a4b54853e11ab4775e6932faa7f60cf920346567"
+url = "https://github.com/JohnnyMorganz/luau-lsp/releases/download/1.70.1/luau-lsp-linux-x86_64.zip"
+url_api = "https://api.github.com/repos/JohnnyMorganz/luau-lsp/releases/assets/593447145"
+provenance = "github-attestations"
+
+[tools."github:JohnnyMorganz/luau-lsp"."platforms.linux-x64-baseline"]
+checksum = "sha256:1a2ea1ae4f98f8946cefd970a4b54853e11ab4775e6932faa7f60cf920346567"
+url = "https://github.com/JohnnyMorganz/luau-lsp/releases/download/1.70.1/luau-lsp-linux-x86_64.zip"
+url_api = "https://api.github.com/repos/JohnnyMorganz/luau-lsp/releases/assets/593447145"
+provenance = "github-attestations"
+
+[tools."github:JohnnyMorganz/luau-lsp"."platforms.linux-x64-musl"]
+checksum = "sha256:1a2ea1ae4f98f8946cefd970a4b54853e11ab4775e6932faa7f60cf920346567"
+url = "https://github.com/JohnnyMorganz/luau-lsp/releases/download/1.70.1/luau-lsp-linux-x86_64.zip"
+url_api = "https://api.github.com/repos/JohnnyMorganz/luau-lsp/releases/assets/593447145"
+provenance = "github-attestations"
+
+[tools."github:JohnnyMorganz/luau-lsp"."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:1a2ea1ae4f98f8946cefd970a4b54853e11ab4775e6932faa7f60cf920346567"
+url = "https://github.com/JohnnyMorganz/luau-lsp/releases/download/1.70.1/luau-lsp-linux-x86_64.zip"
+url_api = "https://api.github.com/repos/JohnnyMorganz/luau-lsp/releases/assets/593447145"
+provenance = "github-attestations"
+
+[tools."github:JohnnyMorganz/luau-lsp"."platforms.macos-arm64"]
+checksum = "sha256:7d3936e8dec6dc77547abd061d2e950da392562a5f94858b880f23dba50d84cd"
+url = "https://github.com/JohnnyMorganz/luau-lsp/releases/download/1.70.1/luau-lsp-macos.zip"
+url_api = "https://api.github.com/repos/JohnnyMorganz/luau-lsp/releases/assets/593464311"
+provenance = "github-attestations"
+
+[tools."github:JohnnyMorganz/luau-lsp"."platforms.macos-x64"]
+checksum = "sha256:7d3936e8dec6dc77547abd061d2e950da392562a5f94858b880f23dba50d84cd"
+url = "https://github.com/JohnnyMorganz/luau-lsp/releases/download/1.70.1/luau-lsp-macos.zip"
+url_api = "https://api.github.com/repos/JohnnyMorganz/luau-lsp/releases/assets/593464311"
+provenance = "github-attestations"
+
+[tools."github:JohnnyMorganz/luau-lsp"."platforms.macos-x64-baseline"]
+checksum = "sha256:7d3936e8dec6dc77547abd061d2e950da392562a5f94858b880f23dba50d84cd"
+url = "https://github.com/JohnnyMorganz/luau-lsp/releases/download/1.70.1/luau-lsp-macos.zip"
+url_api = "https://api.github.com/repos/JohnnyMorganz/luau-lsp/releases/assets/593464311"
+provenance = "github-attestations"
+
+[tools."github:JohnnyMorganz/luau-lsp"."platforms.windows-x64"]
+checksum = "sha256:64225b9738102a30de6ee09fb28e5a3827edc402ecf2a6364af570312468159f"
+url = "https://github.com/JohnnyMorganz/luau-lsp/releases/download/1.70.1/luau-lsp-win64.zip"
+url_api = "https://api.github.com/repos/JohnnyMorganz/luau-lsp/releases/assets/593457539"
+provenance = "github-attestations"
+
+[tools."github:JohnnyMorganz/luau-lsp"."platforms.windows-x64-baseline"]
+checksum = "sha256:64225b9738102a30de6ee09fb28e5a3827edc402ecf2a6364af570312468159f"
+url = "https://github.com/JohnnyMorganz/luau-lsp/releases/download/1.70.1/luau-lsp-win64.zip"
+url_api = "https://api.github.com/repos/JohnnyMorganz/luau-lsp/releases/assets/593457539"
+provenance = "github-attestations"
+
 [[tools."github:neovim/neovim"]]
 version = "0.12.6"
 backend = "github:neovim/neovim"
