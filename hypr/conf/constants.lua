@@ -94,6 +94,9 @@ KEYS = {
   UP = "up",
   DOWN = "down",
 
+  BRACKET_LEFT = "bracketleft",
+  BRACKET_RIGHT = "bracketright",
+
   XF86_AUDIO_PLAY = "XF86AudioPlay",
   XF86_AUDIO_PAUSE = "XF86AudioPause",
   XF86_AUDIO_NEXT = "XF86AudioNext",
