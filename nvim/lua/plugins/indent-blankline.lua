@@ -7,10 +7,16 @@ local levels = {
   { name = "Violet", fg = "#d2a8ff", dim = "#524668" },
 }
 
+local current_index
+
 local function scope_color()
   local scope = require("mini.indentscope").get_scope()
   local indent = math.max(scope.border.indent or 0, 0)
   local index = math.floor(indent / vim.fn.shiftwidth()) % #levels + 1
+  if index == current_index then
+    return
+  end
+  current_index = index
   vim.api.nvim_set_hl(0, "MiniIndentscopeSymbol", { fg = levels[index].fg })
 end
 
@@ -52,9 +58,18 @@ return DefineLoaderSpec({
       options = { try_as_border = true },
     })
 
+    local scope_group =
+      vim.api.nvim_create_augroup("IndentScopeColor", { clear = true })
     vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI", "BufEnter" }, {
-      group = vim.api.nvim_create_augroup("IndentScopeColor", { clear = true }),
+      group = scope_group,
       callback = scope_color,
+    })
+    vim.api.nvim_create_autocmd("ColorScheme", {
+      group = scope_group,
+      callback = function()
+        current_index = nil
+        scope_color()
+      end,
     })
 
     vim.api.nvim_create_autocmd("FileType", {
