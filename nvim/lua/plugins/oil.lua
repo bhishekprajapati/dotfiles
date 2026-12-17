@@ -3,6 +3,7 @@ return DefineLoaderSpec({
   name = "oil",
   setup = function()
     require("oil").setup({
+      default_file_explorer = false,
       columns = {
         "icon",
       },
