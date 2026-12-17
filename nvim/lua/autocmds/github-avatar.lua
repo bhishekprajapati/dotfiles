@@ -84,7 +84,7 @@ function GithubAvatarStatus()
     vim.api.nvim_set_hl(0, "StatusGithubAvatar", hl)
     hl_set = true
   end
-  return " %#StatusGithubAvatar#" .. placeholder .. "%*"
+  return "%#StatusGithubAvatar#" .. placeholder .. "%* "
 end
 
 local group = vim.api.nvim_create_augroup("GithubAvatar", { clear = true })

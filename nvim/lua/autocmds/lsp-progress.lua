@@ -52,41 +52,64 @@ vim.api.nvim_create_autocmd("LspProgress", {
 })
 
 local modes = {
-  n = { "NORMAL", "#1f6feb" },
-  i = { "INSERT", "#3d7c47" },
-  v = { "VISUAL", "#8957e5" },
-  V = { "V-LINE", "#8957e5" },
-  ["\22"] = { "V-BLOCK", "#8957e5" },
-  s = { "SELECT", "#bd561d" },
-  S = { "S-LINE", "#bd561d" },
-  ["\19"] = { "S-BLOCK", "#bd561d" },
-  R = { "REPLACE", "#da3633" },
-  c = { "COMMAND", "#9e6a03" },
-  t = { "TERMINAL", "#bf4b8a" },
-  r = { "PROMPT", "#bf4b8a" },
-  ["!"] = { "SHELL", "#bf4b8a" },
+  n = { "NORMAL", "StatusModeNormal" },
+  i = { "INSERT", "StatusModeInsert" },
+  v = { "VISUAL", "StatusModeVisual" },
+  V = { "V-LINE", "StatusModeVisual" },
+  ["\22"] = { "V-BLOCK", "StatusModeVisual" },
+  s = { "SELECT", "StatusModeSelect" },
+  S = { "S-LINE", "StatusModeSelect" },
+  ["\19"] = { "S-BLOCK", "StatusModeSelect" },
+  R = { "REPLACE", "StatusModeReplace" },
+  c = { "COMMAND", "StatusModeCommand" },
+  t = { "TERMINAL", "StatusModeTerminal" },
+  r = { "PROMPT", "StatusModeTerminal" },
+  ["!"] = { "SHELL", "StatusModeTerminal" },
 }
 
-local mode_groups = {}
+local defined = {}
 
-function StatuslineMode()
+local function define(name, hl)
+  if not defined[name] then
+    vim.api.nvim_set_hl(0, name, hl)
+    defined[name] = true
+  end
+  return "%#" .. name .. "#"
+end
+
+local function fg_of(group)
+  return vim.api.nvim_get_hl(0, { name = group, link = false }).fg
+end
+
+local function on_statusline(name, fg)
+  local bg = vim.api.nvim_get_hl(0, { name = "StatusLine", link = false }).bg
+  return define(name, { fg = fg, bg = bg })
+end
+
+local function current_mode()
   local mode = vim.api.nvim_get_mode().mode
   local entry = modes[mode:sub(1, 1)] or modes.n
   if mode:sub(1, 2) == "no" then
     entry = { "O-PENDING", modes.n[2] }
   end
-
-  local label, color = entry[1], entry[2]
-  local name = "StatusMode" .. color:sub(2)
-  if not mode_groups[name] then
-    vim.api.nvim_set_hl(0, name, { fg = "#ffffff", bg = color, bold = true })
-    mode_groups[name] = true
-  end
-
-  return "%#" .. name .. "# " .. label .. " %* "
+  return entry[1], "%#" .. entry[2] .. "#"
 end
 
-local icon_groups = {}
+function StatuslineMode()
+  local label, hl = current_mode()
+  return hl .. " " .. label .. " %*"
+end
+
+function StatuslineBranch()
+  local head = vim.b.gitsigns_head
+  if head == nil or head == "" then
+    head = vim.g.gitsigns_head
+  end
+  if head == nil or head == "" then
+    return " "
+  end
+  return "%#StatusBlock# \u{e725} " .. head .. " %* "
+end
 
 function StatuslineIcon()
   local ok, icons = pcall(require, "mini.icons")
@@ -96,34 +119,103 @@ function StatuslineIcon()
   end
 
   local glyph, group = icons.get("filetype", filetype)
-  local name = "StatusIcon" .. group
-  if not icon_groups[name] then
-    local hl = vim.api.nvim_get_hl(0, { name = "StatusLine", link = false })
-    hl.fg = vim.api.nvim_get_hl(0, { name = group, link = false }).fg
-    vim.api.nvim_set_hl(0, name, hl)
-    icon_groups[name] = true
+  return on_statusline("StatusIcon" .. group, fg_of(group)) .. glyph .. "%* "
+end
+
+local severities = {
+  { vim.diagnostic.severity.ERROR, "Error" },
+  { vim.diagnostic.severity.WARN, "Warn" },
+  { vim.diagnostic.severity.INFO, "Info" },
+  { vim.diagnostic.severity.HINT, "Hint" },
+}
+
+function StatuslineDiagnostics()
+  local counts = vim.diagnostic.count(0)
+  local signs = (vim.diagnostic.config().signs or {}).text or {}
+  local parts = {}
+  for _, severity in ipairs(severities) do
+    local count = counts[severity[1]]
+    if count and count > 0 then
+      table.insert(
+        parts,
+        on_statusline(
+          "StatusDiag" .. severity[2],
+          fg_of("Diagnostic" .. severity[2])
+        )
+          .. (signs[severity[1]] or severity[2]:sub(1, 1))
+          .. " "
+          .. count
+      )
+    end
   end
-  return "%#" .. name .. "#" .. glyph .. "%* "
+  if #parts == 0 then
+    return ""
+  end
+  return table.concat(parts, " ") .. "%*  "
+end
+
+function StatuslineLsp()
+  local names = {}
+  for _, client in ipairs(vim.lsp.get_clients({ bufnr = 0 })) do
+    table.insert(names, client.name)
+  end
+  if #names == 0 then
+    return ""
+  end
+  return on_statusline("StatusMutedLine", fg_of("StatusMuted"))
+    .. "\u{f085} "
+    .. table.concat(names, ", ")
+    .. "%*  "
+end
+
+function StatuslinePosition()
+  local _, hl = current_mode()
+  return on_statusline("StatusMutedLine", fg_of("StatusMuted"))
+    .. "%P %*"
+    .. hl
+    .. " %l:%c %*"
+end
+
+function StatuslineEncoding()
+  local encoding = vim.bo.fileencoding ~= "" and vim.bo.fileencoding
+    or vim.o.encoding
+  return "%#StatusEncoding# " .. encoding .. "[" .. vim.bo.fileformat .. "] %*"
 end
 
 vim.api.nvim_create_autocmd("ColorScheme", {
-  group = vim.api.nvim_create_augroup("StatuslineIcon", { clear = true }),
+  group = vim.api.nvim_create_augroup("StatuslineHighlights", { clear = true }),
   callback = function()
-    icon_groups = {}
-    mode_groups = {}
+    defined = {}
   end,
 })
 
-vim.api.nvim_create_autocmd("ModeChanged", {
-  group = vim.api.nvim_create_augroup("StatuslineMode", { clear = true }),
+vim.api.nvim_create_autocmd("User", {
+  pattern = "GitSignsUpdate",
+  group = vim.api.nvim_create_augroup("StatuslineBranch", { clear = true }),
+  command = "redrawstatus",
+})
+
+vim.api.nvim_create_autocmd({
+  "ModeChanged",
+  "DiagnosticChanged",
+  "LspAttach",
+  "LspDetach",
+}, {
+  group = vim.api.nvim_create_augroup("StatuslineRedraw", { clear = true }),
   callback = function()
     vim.cmd.redrawstatus()
   end,
 })
 
-local default = vim.api.nvim_get_option_info2("statusline", {}).default
-vim.o.statusline = "%{%v:lua.StatuslineMode()%}"
-  .. default
-    :gsub("%%=", "%%=%%{v:lua.LspProgressStatus()}", 1)
-    :gsub("^%%<", "%%<%%{%%v:lua.StatuslineIcon()%%}", 1)
-  .. "%{%v:lua.GithubAvatarStatus()%}"
+vim.o.statusline = table.concat({
+  "%{%v:lua.StatuslineMode()%}",
+  "%{%v:lua.StatuslineBranch()%}",
+  "%{%v:lua.GithubAvatarStatus()%}",
+  "%<%{%v:lua.StatuslineIcon()%}%f %h%w%m%r",
+  "%=",
+  "%{v:lua.LspProgressStatus()}",
+  "%{%v:lua.StatuslineLsp()%}",
+  "%{%v:lua.StatuslineDiagnostics()%}",
+  "%{%v:lua.StatuslinePosition()%}",
+  "%{%v:lua.StatuslineEncoding()%}",
+})
