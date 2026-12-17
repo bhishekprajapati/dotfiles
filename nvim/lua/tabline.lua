@@ -1,9 +1,9 @@
 local function icon_hl(icon_group, selected)
   local base = selected and "TabLineSel" or "TabLine"
   local name = "TabIcon" .. icon_group .. (selected and "Sel" or "")
-  local fg = vim.api.nvim_get_hl(0, { name = icon_group, link = false }).fg
-  local bg = vim.api.nvim_get_hl(0, { name = base, link = false }).bg
-  vim.api.nvim_set_hl(0, name, { fg = fg, bg = bg })
+  local hl = vim.api.nvim_get_hl(0, { name = base, link = false })
+  hl.fg = vim.api.nvim_get_hl(0, { name = icon_group, link = false }).fg
+  vim.api.nvim_set_hl(0, name, hl)
   return name
 end
 
