@@ -10,7 +10,12 @@ hl.config({
   general = {
     gaps_in = 8,
     gaps_out = 8,
-    border_size = 0,
+    border_size = 1,
+
+    col = {
+      active_border = "rgba(ffffff33)",
+      inactive_border = "rgba(ffffff0d)",
+    },
   },
 
   decoration = {
