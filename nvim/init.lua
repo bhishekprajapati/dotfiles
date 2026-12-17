@@ -1,3 +1,5 @@
+vim.g.zero_start = vim.uv.hrtime()
+
 require("globals")
 require("options")
 require("keybinds")

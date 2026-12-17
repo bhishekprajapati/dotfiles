@@ -7,12 +7,35 @@ local banner = {
   "╚══════╝╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚═╝╚═╝  ╚═══╝  ╚═══╝  ╚═╝╚═╝     ╚═╝",
 }
 
+local stats
+
+local function startup_stats()
+  if not vim.g.zero_start then
+    return nil
+  end
+  local ms = (vim.uv.hrtime() - vim.g.zero_start) / 1e6
+  local active = 0
+  for _, plugin in ipairs(vim.pack.get()) do
+    if plugin.active then
+      active = active + 1
+    end
+  end
+  return ("\u{26a1} %d plugins loaded in %.2f ms"):format(active, ms)
+end
+
+local function centered(text, width)
+  local pad =
+    math.max(math.floor((width - vim.fn.strdisplaywidth(text)) / 2), 0)
+  return string.rep(" ", pad) .. text
+end
+
 local function render(buf, win)
   local width = vim.api.nvim_win_get_width(win)
   local height = vim.api.nvim_win_get_height(win)
   local pad =
     math.max(math.floor((width - vim.fn.strdisplaywidth(banner[1])) / 2), 0)
-  local top = math.max(math.floor((height - #banner) / 2), 0)
+  local total = #banner + (stats and 2 or 0)
+  local top = math.max(math.floor((height - total) / 2), 0)
 
   local lines = {}
   for _ = 1, top do
@@ -20,6 +43,10 @@ local function render(buf, win)
   end
   for _, line in ipairs(banner) do
     table.insert(lines, string.rep(" ", pad) .. line)
+  end
+  if stats then
+    table.insert(lines, "")
+    table.insert(lines, centered(stats, width))
   end
 
   vim.bo[buf].modifiable = true
@@ -30,6 +57,15 @@ local function render(buf, win)
   vim.api.nvim_buf_clear_namespace(buf, ns, 0, -1)
   for i = top, top + #banner - 1 do
     vim.hl.range(buf, ns, "ZeroBanner", { i, 0 }, { i, #lines[i + 1] })
+  end
+  if stats then
+    vim.hl.range(
+      buf,
+      ns,
+      "ZeroStats",
+      { #lines - 1, 0 },
+      { #lines - 1, #lines[#lines] }
+    )
   end
 end
 
@@ -75,6 +111,7 @@ local function open()
     return
   end
 
+  stats = startup_stats()
   local win = vim.api.nvim_get_current_win()
   vim.bo[buf].buftype = "nofile"
   vim.bo[buf].bufhidden = "wipe"
@@ -110,6 +147,7 @@ local function open()
 end
 
 vim.api.nvim_set_hl(0, "ZeroBanner", { link = "Function", default = true })
+vim.api.nvim_set_hl(0, "ZeroStats", { link = "Comment", default = true })
 
 vim.api.nvim_create_autocmd("StdinReadPre", {
   group = vim.api.nvim_create_augroup("ZeroDashboardStdin", { clear = true }),
