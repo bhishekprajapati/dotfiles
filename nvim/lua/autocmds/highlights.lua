@@ -2,6 +2,7 @@ local colors = {
   StatusLine = { fg = "#e6edf3", bg = "#21262d" },
   StatusLineNC = { fg = "#7d8590", bg = "#161b22" },
   FloatBorder = { link = "DiagnosticSignInfo" },
+  FFFBorder = { fg = "#30363d", bg = "#161b22" },
   TabLineSel = { fg = "#e6edf3", bg = "#21262d", bold = true },
   TabLine = { fg = "#7d8590", bg = "#0d1117" },
   TabLineFill = { bg = "#0d1117" },
