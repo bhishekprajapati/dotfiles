@@ -81,4 +81,4 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 local default = vim.api.nvim_get_option_info2("statusline", {}).default
 vim.o.statusline = default
   :gsub("%%=", "%%=%%{v:lua.LspProgressStatus()}", 1)
-  :gsub("^%%<", "%%<%%{%%v:lua.StatuslineIcon()%%}", 1)
+  :gsub("^%%<", "%%<%%{%%v:lua.StatuslineIcon()%%}", 1) .. "%{%v:lua.GithubAvatarStatus()%}"
