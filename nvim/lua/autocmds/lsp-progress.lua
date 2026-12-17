@@ -52,19 +52,19 @@ vim.api.nvim_create_autocmd("LspProgress", {
 })
 
 local modes = {
-  n = { "N", "#58a6ff" },
-  i = { "I", "#56d364" },
-  v = { "V", "#d2a8ff" },
-  V = { "V", "#d2a8ff" },
-  ["\22"] = { "V", "#d2a8ff" },
-  s = { "S", "#ffa657" },
-  S = { "S", "#ffa657" },
-  ["\19"] = { "S", "#ffa657" },
-  R = { "R", "#ff7b72" },
-  c = { "C", "#ffa657" },
-  t = { "T", "#39c5cf" },
-  r = { "P", "#39c5cf" },
-  ["!"] = { "!", "#39c5cf" },
+  n = { "NORMAL", "#1f6feb" },
+  i = { "INSERT", "#3d7c47" },
+  v = { "VISUAL", "#8957e5" },
+  V = { "V-LINE", "#8957e5" },
+  ["\22"] = { "V-BLOCK", "#8957e5" },
+  s = { "SELECT", "#bd561d" },
+  S = { "S-LINE", "#bd561d" },
+  ["\19"] = { "S-BLOCK", "#bd561d" },
+  R = { "REPLACE", "#da3633" },
+  c = { "COMMAND", "#9e6a03" },
+  t = { "TERMINAL", "#bf4b8a" },
+  r = { "PROMPT", "#bf4b8a" },
+  ["!"] = { "SHELL", "#bf4b8a" },
 }
 
 local mode_groups = {}
@@ -73,13 +73,13 @@ function StatuslineMode()
   local mode = vim.api.nvim_get_mode().mode
   local entry = modes[mode:sub(1, 1)] or modes.n
   if mode:sub(1, 2) == "no" then
-    entry = { "O", modes.n[2] }
+    entry = { "O-PENDING", modes.n[2] }
   end
 
   local label, color = entry[1], entry[2]
   local name = "StatusMode" .. color:sub(2)
   if not mode_groups[name] then
-    vim.api.nvim_set_hl(0, name, { fg = "#0d1117", bg = color, bold = true })
+    vim.api.nvim_set_hl(0, name, { fg = "#ffffff", bg = color, bold = true })
     mode_groups[name] = true
   end
 
