@@ -2,6 +2,7 @@ vim.opt.relativenumber = true
 vim.opt.number = true
 vim.opt.showtabline = 2
 vim.opt.laststatus = 3
+vim.opt.cmdheight = 0
 vim.opt.cursorline = true
 vim.opt.cursorlineopt = "number,line"
 vim.opt.mousemoveevent = true
