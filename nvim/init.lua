@@ -23,4 +23,4 @@ for _, dir in ipairs({ "plugins", "colorschemes" }) do
   )
 end
 
-vim.cmd.colorscheme("github_dark_default")
+vim.cmd.colorscheme("zed")
