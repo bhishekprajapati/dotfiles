@@ -1,3 +1,14 @@
+for lang, filetypes in pairs({
+  tsx = { "typescriptreact" },
+  javascript = { "javascriptreact" },
+  bash = { "sh" },
+  git_config = { "gitconfig" },
+  git_rebase = { "gitrebase" },
+  json = { "jsonc" },
+}) do
+  vim.treesitter.language.register(lang, filetypes)
+end
+
 vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("NativeTreesitter", {
     clear = true,
