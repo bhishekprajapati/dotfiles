@@ -51,6 +51,41 @@ vim.api.nvim_create_autocmd("LspProgress", {
   end,
 })
 
+local modes = {
+  n = { "N", "#58a6ff" },
+  i = { "I", "#56d364" },
+  v = { "V", "#d2a8ff" },
+  V = { "V", "#d2a8ff" },
+  ["\22"] = { "V", "#d2a8ff" },
+  s = { "S", "#ffa657" },
+  S = { "S", "#ffa657" },
+  ["\19"] = { "S", "#ffa657" },
+  R = { "R", "#ff7b72" },
+  c = { "C", "#ffa657" },
+  t = { "T", "#39c5cf" },
+  r = { "P", "#39c5cf" },
+  ["!"] = { "!", "#39c5cf" },
+}
+
+local mode_groups = {}
+
+function StatuslineMode()
+  local mode = vim.api.nvim_get_mode().mode
+  local entry = modes[mode:sub(1, 1)] or modes.n
+  if mode:sub(1, 2) == "no" then
+    entry = { "O", modes.n[2] }
+  end
+
+  local label, color = entry[1], entry[2]
+  local name = "StatusMode" .. color:sub(2)
+  if not mode_groups[name] then
+    vim.api.nvim_set_hl(0, name, { fg = "#0d1117", bg = color, bold = true })
+    mode_groups[name] = true
+  end
+
+  return "%#" .. name .. "# " .. label .. " %* "
+end
+
 local icon_groups = {}
 
 function StatuslineIcon()
@@ -75,10 +110,20 @@ vim.api.nvim_create_autocmd("ColorScheme", {
   group = vim.api.nvim_create_augroup("StatuslineIcon", { clear = true }),
   callback = function()
     icon_groups = {}
+    mode_groups = {}
+  end,
+})
+
+vim.api.nvim_create_autocmd("ModeChanged", {
+  group = vim.api.nvim_create_augroup("StatuslineMode", { clear = true }),
+  callback = function()
+    vim.cmd.redrawstatus()
   end,
 })
 
 local default = vim.api.nvim_get_option_info2("statusline", {}).default
-vim.o.statusline = default
-  :gsub("%%=", "%%=%%{v:lua.LspProgressStatus()}", 1)
-  :gsub("^%%<", "%%<%%{%%v:lua.StatuslineIcon()%%}", 1) .. "%{%v:lua.GithubAvatarStatus()%}"
+vim.o.statusline = "%{%v:lua.StatuslineMode()%}"
+  .. default
+    :gsub("%%=", "%%=%%{v:lua.LspProgressStatus()}", 1)
+    :gsub("^%%<", "%%<%%{%%v:lua.StatuslineIcon()%%}", 1)
+  .. "%{%v:lua.GithubAvatarStatus()%}"
