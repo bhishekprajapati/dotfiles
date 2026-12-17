@@ -36,6 +36,10 @@ return DefineLoaderSpec({
       },
     })
 
+    vim.lsp.config("stylua", {
+      filetypes = { "lua", "luau" },
+    })
+
     vim.lsp.enable({
       "jsonls",
       "tsc",
