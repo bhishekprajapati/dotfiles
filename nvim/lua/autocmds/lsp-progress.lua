@@ -51,5 +51,34 @@ vim.api.nvim_create_autocmd("LspProgress", {
   end,
 })
 
+local icon_groups = {}
+
+function StatuslineIcon()
+  local ok, icons = pcall(require, "mini.icons")
+  local filetype = vim.bo.filetype
+  if not ok or filetype == "" then
+    return ""
+  end
+
+  local glyph, group = icons.get("filetype", filetype)
+  local name = "StatusIcon" .. group
+  if not icon_groups[name] then
+    local hl = vim.api.nvim_get_hl(0, { name = "StatusLine", link = false })
+    hl.fg = vim.api.nvim_get_hl(0, { name = group, link = false }).fg
+    vim.api.nvim_set_hl(0, name, hl)
+    icon_groups[name] = true
+  end
+  return "%#" .. name .. "#" .. glyph .. "%* "
+end
+
+vim.api.nvim_create_autocmd("ColorScheme", {
+  group = vim.api.nvim_create_augroup("StatuslineIcon", { clear = true }),
+  callback = function()
+    icon_groups = {}
+  end,
+})
+
 local default = vim.api.nvim_get_option_info2("statusline", {}).default
-vim.o.statusline = default:gsub("%%=", "%%=%%{v:lua.LspProgressStatus()}", 1)
+vim.o.statusline = default
+  :gsub("%%=", "%%=%%{v:lua.LspProgressStatus()}", 1)
+  :gsub("^%%<", "%%<%%{%%v:lua.StatuslineIcon()%%}", 1)
