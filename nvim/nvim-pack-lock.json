@@ -4,9 +4,17 @@
       "rev": "2f9fb98946b915c327e6d918508af53d59d9952a",
       "src": "https://github.com/stevearc/aerial.nvim"
     },
+    "catppuccin": {
+      "rev": "edefef779ab08ce1a4a404713e3012b0d202bd35",
+      "src": "https://github.com/catppuccin/nvim"
+    },
     "fff": {
       "rev": "3a8d621eaaa938c72724d9b9c280cf9bbb749c0b",
       "src": "https://github.com/dmtrKovalenko/fff"
+    },
+    "github-theme": {
+      "rev": "c106c9472154d6b2c74b74565616b877ae8ed31d",
+      "src": "https://github.com/projekt0n/github-nvim-theme"
     },
     "gitsigns": {
       "rev": "af9d944f1975414b5642cc189fb80af65f04d547",
