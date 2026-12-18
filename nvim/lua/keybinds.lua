@@ -1,3 +1,15 @@
+local function move_divider(dir)
+  local vertical = dir == "h" or dir == "l"
+  local step = vim.v.count1 * (vertical and 4 or 2)
+  local after = vertical and "l" or "j"
+  local has_after = vim.fn.winnr(after) ~= vim.fn.winnr()
+  local grow = (dir == after) == has_after
+  local cmd = (vertical and "vertical resize " or "resize ")
+    .. (grow and "+" or "-")
+    .. step
+  vim.cmd(cmd)
+end
+
 ---@type { [1]: string|string[], [2]: string, [3]: string|function, [4]: vim.keymap.set.Opts? }[]
 local map = {
   { "n", "<leader>s", vim.cmd.Ex, { desc = "Open File Explorer" } },
@@ -48,6 +60,39 @@ local map = {
   { "n", "<C-j>", "<C-w>j", { desc = "Focus Lower Window" } },
   { "n", "<C-k>", "<C-w>k", { desc = "Focus Upper Window" } },
   { "n", "<C-l>", "<C-w>l", { desc = "Focus Right Window" } },
+
+  {
+    "n",
+    "<C-Up>",
+    function()
+      move_divider("k")
+    end,
+    { desc = "Move Window Divider Up" },
+  },
+  {
+    "n",
+    "<C-Down>",
+    function()
+      move_divider("j")
+    end,
+    { desc = "Move Window Divider Down" },
+  },
+  {
+    "n",
+    "<C-Left>",
+    function()
+      move_divider("h")
+    end,
+    { desc = "Move Window Divider Left" },
+  },
+  {
+    "n",
+    "<C-Right>",
+    function()
+      move_divider("l")
+    end,
+    { desc = "Move Window Divider Right" },
+  },
 
   { "n", "<A-j>", "<cmd>move .+1<cr>==", { desc = "Move Line Down" } },
   { "n", "<A-k>", "<cmd>move .-2<cr>==", { desc = "Move Line Up" } },
