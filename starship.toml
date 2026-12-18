@@ -2,17 +2,13 @@
 
 format = """
 [╭─](overlay)\
-[](fg:seg1)\
 $os\
 $username\
-[](fg:seg1 bg:seg2)\
 $directory\
-[](fg:seg2 bg:seg3)\
 $git_branch\
 $git_commit\
 $git_state\
 $git_status\
-[](fg:seg3 bg:seg4)\
 $c\
 $lua\
 $python\
@@ -29,7 +25,6 @@ $rust\
 $scala\
 $docker_context\
 $nix_shell\
-[](fg:seg4)\
 $line_break\
 [╰─](overlay)\
 $character"""
@@ -38,9 +33,7 @@ right_format = """
 $cmd_duration\
 $status\
 $jobs\
-[](fg:surface)\
-$time\
-[](fg:surface)"""
+$time"""
 
 add_newline = true
 palette = "default"
@@ -54,11 +47,6 @@ muted = "#8b88a8"
 overlay = "#7b64a5"
 pink = "#f472e0"
 red = "#ff4d6d"
-seg1 = "#3d2f66"
-seg2 = "#2f3266"
-seg3 = "#253b5e"
-seg4 = "#1f4250"
-surface = "#14142b"
 text = "#d6d4e8"
 void = "#0a0a18"
 yellow = "#f2c14e"
@@ -68,8 +56,8 @@ disabled = false
 
 [os]
 disabled = false
-format = "[$symbol ]($style)"
-style = "bg:seg1 fg:blue"
+format = "[ $symbol ]($style)"
+style = "fg:blue"
 
 [os.symbols]
 Alpine = ""
@@ -86,15 +74,15 @@ Windows = ""
 [username]
 format = "[$user ]($style)"
 show_always = true
-style_root = "bg:seg1 fg:red bold"
-style_user = "bg:seg1 fg:text bold"
+style_root = "fg:red bold"
+style_user = "fg:text bold"
 
 [directory]
 format = "[  $path ]($style)[$read_only]($read_only_style)"
 home_symbol = "~"
 read_only = " "
-read_only_style = "bg:seg2 fg:red bold"
-style = "bg:seg2 fg:blue bold"
+read_only_style = "fg:red bold"
+style = "fg:blue bold"
 truncate_to_repo = true
 truncation_length = 3
 truncation_symbol = "…/"
@@ -111,17 +99,17 @@ truncation_symbol = "…/"
 
 [git_branch]
 format = "[ $symbol $branch(:$remote_branch) ]($style)"
-style = "bg:seg3 fg:green bold"
+style = "fg:green bold"
 symbol = ""
 
 [git_commit]
 format = "[ $hash$tag ]($style)"
-style = "bg:seg3 fg:cyan"
+style = "fg:cyan"
 tag_symbol = "  "
 
 [git_state]
 format = "[\\($state( $progress_current/$progress_total)\\) ]($style)"
-style = "bg:seg3 fg:yellow bold"
+style = "fg:yellow bold"
 
 [git_status]
 ahead = "⇡${count} "
@@ -134,88 +122,88 @@ modified = "!${count} "
 renamed = "»${count} "
 staged = "+${count} "
 stashed = " ${count} "
-style = "bg:seg3 fg:pink"
+style = "fg:pink"
 untracked = "?${count} "
 up_to_date = ""
 
 [c]
 format = "[ $symbol( $version) ]($style)"
-style = "bg:seg4 fg:cyan"
+style = "fg:cyan"
 symbol = ""
 
 [lua]
 format = "[ $symbol( $version) ]($style)"
-style = "bg:seg4 fg:blue"
+style = "fg:blue"
 symbol = ""
 
 [python]
 format = "[ $symbol( $version)( \\($virtualenv\\)) ]($style)"
-style = "bg:seg4 fg:yellow"
+style = "fg:yellow"
 symbol = ""
 
 [elixir]
 format = "[ $symbol( $version) ]($style)"
-style = "bg:seg4 fg:magenta"
+style = "fg:magenta"
 symbol = ""
 
 [elm]
 format = "[ $symbol( $version) ]($style)"
-style = "bg:seg4 fg:cyan"
+style = "fg:cyan"
 symbol = ""
 
 [golang]
 format = "[ $symbol( $version) ]($style)"
-style = "bg:seg4 fg:cyan"
+style = "fg:cyan"
 symbol = ""
 
 [haskell]
 format = "[ $symbol( $version) ]($style)"
-style = "bg:seg4 fg:magenta"
+style = "fg:magenta"
 symbol = ""
 
 [java]
 format = "[ $symbol( $version) ]($style)"
-style = "bg:seg4 fg:red"
+style = "fg:red"
 symbol = ""
 
 [julia]
 format = "[ $symbol( $version) ]($style)"
-style = "bg:seg4 fg:magenta"
+style = "fg:magenta"
 symbol = ""
 
 [nodejs]
 format = "[ $symbol( $version) ]($style)"
-style = "bg:seg4 fg:green"
+style = "fg:green"
 symbol = ""
 
 [bun]
 format = "[ $symbol( $version) ]($style)"
-style = "bg:seg4 fg:pink"
+style = "fg:pink"
 symbol = "bun"
 
 [nim]
 format = "[ $symbol( $version) ]($style)"
-style = "bg:seg4 fg:yellow"
+style = "fg:yellow"
 symbol = ""
 
 [rust]
 format = "[ $symbol( $version) ]($style)"
-style = "bg:seg4 fg:red"
+style = "fg:red"
 symbol = ""
 
 [scala]
 format = "[ $symbol( $version) ]($style)"
-style = "bg:seg4 fg:red"
+style = "fg:red"
 symbol = ""
 
 [docker_context]
 format = "[ $symbol $context ]($style)"
-style = "bg:seg4 fg:blue"
+style = "fg:blue"
 symbol = ""
 
 [nix_shell]
 format = "[ $symbol $state ]($style)"
-style = "bg:seg4 fg:blue"
+style = "fg:blue"
 symbol = ""
 
 [character]
@@ -242,5 +230,5 @@ symbol = " "
 [time]
 disabled = false
 format = "[ $time]($style)"
-style = "bg:surface fg:cyan"
+style = "fg:cyan"
 time_format = "%R"
