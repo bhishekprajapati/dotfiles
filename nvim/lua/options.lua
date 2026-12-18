@@ -3,6 +3,7 @@ vim.opt.number = true
 vim.opt.showtabline = 2
 vim.opt.laststatus = 3
 vim.opt.cmdheight = 0
+vim.opt.equalalways = false
 vim.opt.showcmd = true
 vim.opt.showcmdloc = "statusline"
 vim.opt.cursorline = true

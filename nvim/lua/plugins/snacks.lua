@@ -50,6 +50,33 @@ local function zed_format(item, picker)
   return ret
 end
 
+local explorer_width = 32
+local saved_layout = nil
+
+local function snapshot_layout()
+  local sizes = {}
+  for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+    if vim.api.nvim_win_get_config(win).relative == "" then
+      sizes[win] = {
+        width = vim.api.nvim_win_get_width(win),
+        height = vim.api.nvim_win_get_height(win),
+      }
+    end
+  end
+  return sizes
+end
+
+local function restore_layout(sizes)
+  for _ = 1, 2 do
+    for win, size in pairs(sizes) do
+      if vim.api.nvim_win_is_valid(win) then
+        vim.api.nvim_win_set_width(win, size.width)
+        vim.api.nvim_win_set_height(win, size.height)
+      end
+    end
+  end
+end
+
 return DefineLoaderSpec({
   "https://github.com/folke/snacks.nvim",
   name = "snacks",
@@ -80,6 +107,19 @@ return DefineLoaderSpec({
                 }, ",")
               end
             end,
+            on_close = function(picker)
+              local root = picker.layout and picker.layout.root
+              if root and root:win_valid() then
+                explorer_width = vim.api.nvim_win_get_width(root.win)
+              end
+              local sizes = saved_layout
+              saved_layout = nil
+              if sizes then
+                vim.schedule(function()
+                  restore_layout(sizes)
+                end)
+              end
+            end,
             icons = {
               files = { dir = "\u{f024b} ", dir_open = "\u{f0770} " },
             },
@@ -93,7 +133,7 @@ return DefineLoaderSpec({
               preview = false,
               layout = {
                 width = 32,
-                min_width = 32,
+                min_width = 16,
                 border = "none",
               },
             },
@@ -117,7 +157,13 @@ return DefineLoaderSpec({
     })
 
     vim.keymap.set("n", "<leader>e", function()
-      require("snacks").explorer()
+      local snacks = require("snacks")
+      if #snacks.picker.get({ source = "explorer" }) == 0 then
+        saved_layout = snapshot_layout()
+      end
+      snacks.explorer({
+        layout = { layout = { width = explorer_width } },
+      })
     end, { desc = "Toggle File Tree" })
   end,
 })
