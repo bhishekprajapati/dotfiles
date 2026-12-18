@@ -2,6 +2,7 @@
 
 format = """
 [╭─](overlay)\
+${env_var.GITHUB_AVATAR}\
 $os\
 $username\
 $directory\
@@ -50,6 +51,10 @@ red = "#ff4d6d"
 text = "#d6d4e8"
 void = "#0a0a18"
 yellow = "#f2c14e"
+
+[env_var.GITHUB_AVATAR]
+format = "[ $env_value]($style)"
+style = "fg:#6a1b2c"
 
 [line_break]
 disabled = false
