@@ -29,10 +29,10 @@ return DefineLoaderSpec({
         cmdline_popup = {
           position = { row = "50%", col = "50%" },
           size = { width = 60, height = "auto" },
-          border = { style = "single" },
+          border = { style = "single", padding = { 0, 2 } },
         },
         popupmenu = {
-          border = { style = "single" },
+          border = { style = "single", padding = { 0, 1 } },
         },
       },
     })

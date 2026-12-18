@@ -13,7 +13,7 @@ vim.g.colors_name = "zed"
 local p = {
   bg = "#0d1117",
   surface = "#010409", -- panels, tab bar
-  elevated = "#161b22", -- popovers, floats
+  elevated = "#0b0f14", -- popovers, floats
   tab_active = "#21262d",
   border = "#30363d",
   border_focused = "#1f6feb",
@@ -125,7 +125,7 @@ local groups = {
   CursorLineNr = { fg = p.text },
   SignColumn = {},
   FoldColumn = { fg = p.line_nr },
-  Folded = { fg = p.muted, bg = p.elevated },
+  Folded = { fg = p.muted, bg = "#161b22" },
   EndOfBuffer = { fg = p.bg },
   NonText = { fg = "#484f58" },
   Whitespace = { fg = "#484f58" },

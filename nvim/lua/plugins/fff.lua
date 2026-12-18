@@ -25,7 +25,7 @@ return DefineLoaderSpec({
     vim.g.fff = {
       lazy_sync = true,
       debug = { enabled = true, show_scores = true },
-      hl = { border = "FFFBorder" },
+      hl = { border = "FFFBorder", title = "FloatTitle" },
     }
 
     vim.keymap.set("n", "  ", function()
