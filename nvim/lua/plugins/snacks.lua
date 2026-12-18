@@ -1,13 +1,22 @@
+local function root_format(item)
+  local is_repo = vim.fs.root(item.file, ".git") ~= nil
+  return {
+    { " ", virtual = true },
+    {
+      (is_repo and "\u{f401}" or "\u{f0770}") .. "  ",
+      is_repo and "SnacksExplorerRootIcon" or "SnacksExplorerRootIconDir",
+      virtual = true,
+    },
+    { vim.fn.fnamemodify(item.file, ":t"), "SnacksExplorerRoot" },
+  }
+end
+
 local function zed_format(item, picker)
   local fmt = require("snacks").picker.format
   local ret = {}
 
   if not item.parent then
-    ret[#ret + 1] = {
-      vim.fn.fnamemodify(item.file, ":t"),
-      "SnacksExplorerRoot",
-    }
-    return ret
+    return root_format(item)
   end
 
   local depth = 0

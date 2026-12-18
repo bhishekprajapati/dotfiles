@@ -248,6 +248,8 @@ local groups = {
   SnacksPickerList = { fg = p.text, bg = p.surface },
   SnacksPickerListCursorLine = { bg = selected },
   SnacksExplorerRoot = { fg = p.text, bold = true },
+  SnacksExplorerRootIcon = { fg = p.orange },
+  SnacksExplorerRootIconDir = { fg = p.modified },
   SnacksExplorerChevron = { fg = p.muted },
   SnacksPickerTree = { fg = p.border },
   SnacksPickerFile = { fg = p.text },
