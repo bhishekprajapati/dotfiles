@@ -112,8 +112,8 @@ end
 
 local groups = {
   -- Editor
-  Normal = { fg = p.text },
-  NormalNC = { fg = p.text },
+  Normal = { fg = p.text, bg = "#000000" },
+  NormalNC = { fg = p.text, bg = "#000000" },
   NormalFloat = { fg = p.text, bg = p.elevated },
   FloatBorder = { fg = p.border, bg = p.elevated },
   FloatTitle = { fg = p.text, bg = p.elevated, bold = true },
