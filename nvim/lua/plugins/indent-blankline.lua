@@ -74,7 +74,15 @@ return DefineLoaderSpec({
 
     vim.api.nvim_create_autocmd("FileType", {
       group = vim.api.nvim_create_augroup("IndentScopeOff", { clear = true }),
-      pattern = { "NvimTree", "aerial", "help", "oil", "qf", "noice" },
+      pattern = {
+        "snacks_picker_list",
+        "snacks_picker_input",
+        "aerial",
+        "help",
+        "oil",
+        "qf",
+        "noice",
+      },
       callback = function(ev)
         vim.b[ev.buf].miniindentscope_disable = true
       end,

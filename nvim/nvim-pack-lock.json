@@ -48,10 +48,6 @@
       "rev": "6658acf2ccc5234cc779207df69e0c82abb6b5f4",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
-    "nvim-tree": {
-      "rev": "017a2e40d926b3a7f6683400696d53a0fdd23a54",
-      "src": "https://github.com/nvim-tree/nvim-tree.lua"
-    },
     "oil": {
       "rev": "4111fbea7a68b1f64527f3e531f78be895b286ee",
       "src": "https://github.com/stevearc/oil.nvim"
@@ -59,6 +55,10 @@
     "persistence": {
       "rev": "b20b2a7887bd39c1a356980b45e03250f3dce49c",
       "src": "https://github.com/folke/persistence.nvim"
+    },
+    "snacks": {
+      "rev": "c3c86b1f7bd0b5da81f04d6a36b137ae50f2f44e",
+      "src": "https://github.com/folke/snacks.nvim"
     },
     "ts-comments": {
       "rev": "a59d6092213447450191122c9346f309161504cb",

@@ -12,7 +12,11 @@ return DefineLoaderSpec({
         { clear = true }
       ),
       callback = function()
-        pcall(vim.cmd, "NvimTreeClose")
+        for _, picker in
+          ipairs(require("snacks").picker.get({ source = "explorer" }))
+        do
+          picker:close()
+        end
         pcall(vim.cmd, "AerialCloseAll")
         pcall(vim.cmd, "%argdelete")
         for _, buf in ipairs(vim.api.nvim_list_bufs()) do
