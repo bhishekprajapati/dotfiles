@@ -11,6 +11,9 @@ vim.opt.cursorlineopt = "number,line"
 vim.opt.mousemoveevent = true
 vim.opt.pumheight = 12
 vim.opt.scrolloff = 6
+vim.opt.wrap = false
+vim.opt.sidescroll = 1
+vim.opt.sidescrolloff = 8
 vim.opt.title = true
 vim.opt.titlestring = "%t — nvim"
 vim.opt.fillchars:append({
