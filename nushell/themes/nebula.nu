@@ -86,7 +86,7 @@ export def main [] {
     shape_variable: '#F2C14E'
     foreground: '#D6D4E8'
     background: '#0A0A18'
-    cursor: '#E6E6E6'
+    cursor: '#FFFFFF'
     empty: '#4F7CFF'
     header: {fg: '#D946EF', attr: 'b'}
     hints: '#4A4768'
