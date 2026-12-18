@@ -100,6 +100,18 @@ function StatuslineMode()
   return hl .. " " .. label .. " %*"
 end
 
+function StatuslineRecording()
+  local reg = vim.fn.reg_recording()
+  if reg == "" then
+    return ""
+  end
+  return "%#StatusRecording# \u{f444} REC @" .. reg .. " %*"
+end
+
+function StatuslineKeys()
+  return on_statusline("StatusKeysLine", fg_of("StatusKeys")) .. "%-8S%*  "
+end
+
 function StatuslineBranch()
   local head = vim.b.gitsigns_head
   if head == nil or head == "" then
@@ -195,6 +207,15 @@ vim.api.nvim_create_autocmd("User", {
   command = "redrawstatus",
 })
 
+vim.api.nvim_create_autocmd({ "RecordingEnter", "RecordingLeave" }, {
+  group = vim.api.nvim_create_augroup("StatuslineRecording", { clear = true }),
+  callback = function()
+    vim.schedule(function()
+      vim.cmd.redrawstatus()
+    end)
+  end,
+})
+
 vim.api.nvim_create_autocmd({
   "ModeChanged",
   "DiagnosticChanged",
@@ -209,10 +230,12 @@ vim.api.nvim_create_autocmd({
 
 vim.o.statusline = table.concat({
   "%{%v:lua.StatuslineMode()%}",
+  "%{%v:lua.StatuslineRecording()%}",
   "%{%v:lua.StatuslineBranch()%}",
   "%{%v:lua.GithubAvatarStatus()%}",
   "%<%{%v:lua.StatuslineIcon()%}%f %h%w%m%r",
   "%=",
+  "%{%v:lua.StatuslineKeys()%}",
   "%{v:lua.LspProgressStatus()}",
   "%{%v:lua.StatuslineLsp()%}",
   "%{%v:lua.StatuslineDiagnostics()%}",

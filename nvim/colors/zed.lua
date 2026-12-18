@@ -159,6 +159,8 @@ local groups = {
   StatusBlock = { fg = p.text, bg = p.border },
   StatusEncoding = { fg = p.text, bg = p.bg },
   StatusMuted = { fg = p.muted },
+  StatusRecording = { fg = "#ffffff", bg = "#da3633", bold = true },
+  StatusKeys = { fg = p.text, bold = true },
   Pmenu = { fg = p.text, bg = p.elevated },
   PmenuSel = { bg = selected },
   PmenuSbar = { bg = p.elevated },
