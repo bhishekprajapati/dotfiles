@@ -43,9 +43,9 @@ $time\
 [](fg:surface)"""
 
 add_newline = true
-palette = "nebula"
+palette = "default"
 
-[palettes.nebula]
+[palettes.default]
 blue = "#4f7cff"
 cyan = "#2dd4e6"
 green = "#34d399"

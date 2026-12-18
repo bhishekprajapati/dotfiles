@@ -1,11 +1,3 @@
-# Nebula — deep indigo void with electric-blue/cyan/magenta swirl accents for Nushell
-# Matches the kitty "Nebula" theme (confs/nebula.conf), sourced from a
-# cyan/magenta/violet paint-marble wallpaper.
-#
-# Activate by sourcing from config.nu:
-#     source ~/.config/nushell/nebula.nu
-
-# Retrieve the theme settings
 export def main [] {
   return {
     binary: '#D946EF'
@@ -85,7 +77,7 @@ export def main [] {
     shape_vardecl: {fg: '#F2C14E', attr: 'u'}
     shape_variable: '#F2C14E'
     foreground: '#D6D4E8'
-    background: '#0A0A18'
+    background: '#000000'
     cursor: '#FFFFFF'
     empty: '#4F7CFF'
     header: {fg: '#D946EF', attr: 'b'}

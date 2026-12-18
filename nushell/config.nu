@@ -1,7 +1,7 @@
 use std/config *
 source ./aliases.nu
 
-source ~/.config/nushell/themes/nebula.nu
+source ~/.config/nushell/themes/default.nu
 
 $env.config.hooks.env_change.PWD = $env.config.hooks.env_change.PWD? | default []
 $env.config.hooks.env_change.PWD ++= [
