@@ -17,8 +17,8 @@ hl.config({
     rounding = 6,
     rounding_power = 2,
 
-    active_opacity = 0.85,
-    inactive_opacity = 0.72,
+    active_opacity = 0.96,
+    inactive_opacity = 0.88,
 
     shadow = {
       enabled = true,
