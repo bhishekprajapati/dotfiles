@@ -1,6 +1,7 @@
 vim.g.zero_start = vim.uv.hrtime()
-local use = require("lib.use")
 
+local use = require("lib.use")
+require("lib.prelude")
 require("packs")
 require("theme")
 require("globals")
