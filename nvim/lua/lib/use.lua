@@ -16,7 +16,7 @@ return function(dir)
   for filepath, filetype in vim.fs.dir(root) do
     if filetype == "file" and vim.fs.ext(filepath) == "lua" then
       local filename = filepath:sub(1, #filepath - 4)
-      local modname = dir .. "." .. filename
+      local modname = dir:gsub("/", ".") .. "." .. filename
       require(modname)
     end
   end
