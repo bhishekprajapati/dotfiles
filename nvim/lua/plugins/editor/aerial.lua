@@ -16,14 +16,6 @@ local symbol_kinds = {
   "TypeParameter",
 }
 
-local panel_winhighlight = table.concat({
-  "Normal:AerialPanel",
-  "NormalNC:AerialPanel",
-  "EndOfBuffer:AerialPanel",
-  "CursorLine:AerialCursorLine",
-  "WinSeparator:AerialWinSeparator",
-}, ",")
-
 local aerial = require("aerial")
 
 aerial.setup({
@@ -35,7 +27,6 @@ aerial.setup({
     max_width = { 40, 0.25 },
     resize_to_content = true,
     win_opts = {
-      winhighlight = panel_winhighlight,
       cursorline = true,
       number = false,
       relativenumber = false,

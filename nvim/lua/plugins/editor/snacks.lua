@@ -4,10 +4,10 @@ local function root_format(item)
     { " ", virtual = true },
     {
       (is_repo and "\u{f401}" or "\u{f0770}") .. "  ",
-      is_repo and "SnacksExplorerRootIcon" or "SnacksExplorerRootIconDir",
+      "SnacksPickerIcon",
       virtual = true,
     },
-    { vim.fn.fnamemodify(item.file, ":t"), "SnacksExplorerRoot" },
+    { vim.fn.fnamemodify(item.file, ":t"), "SnacksPickerDirectory" },
   }
 end
 
@@ -36,7 +36,7 @@ local function zed_format(item, picker)
 
   local chevron = item.dir and (item.open and "\u{eab4} " or "\u{eab6} ")
     or "  "
-  ret[#ret + 1] = { chevron, "SnacksExplorerChevron", virtual = true }
+  ret[#ret + 1] = { chevron, "SnacksPickerTree", virtual = true }
 
   if item.status then
     fmt.file_git_status(item, picker)
@@ -90,19 +90,6 @@ require("snacks").setup({
         ignored = true,
         exclude = { ".git" },
         format = zed_format,
-        on_show = function(picker)
-          local win = picker.list.win.win
-          if win and vim.api.nvim_win_is_valid(win) then
-            vim.wo[win].winhighlight = table.concat({
-              "Normal:SnacksPickerList",
-              "NormalNC:SnacksPickerList",
-              "NormalFloat:SnacksPickerList",
-              "EndOfBuffer:SnacksPickerList",
-              "CursorLine:SnacksPickerListCursorLine",
-              "WinSeparator:SnacksWinSeparator",
-            }, ",")
-          end
-        end,
         on_close = function(picker)
           local root = picker.layout and picker.layout.root
           if root and root:win_valid() then

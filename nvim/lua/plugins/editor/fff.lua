@@ -9,7 +9,6 @@ end)
 vim.g.fff = {
   lazy_sync = true,
   debug = { enabled = true, show_scores = true },
-  hl = { border = "FFFBorder", title = "FloatTitle" },
 }
 
 nmap("  ", function()

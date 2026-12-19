@@ -32,4 +32,10 @@ vim.pack.add({
   { src = "https://github.com/folke/snacks.nvim", name = "snacks" },
   { src = "https://github.com/folke/ts-comments.nvim", name = "ts-comments" },
   { src = "https://github.com/folke/which-key.nvim", name = "which-key" },
+
+  { src = "https://github.com/catppuccin/nvim", name = "theme:catppuccin" },
+  {
+    src = "https://github.com/projekt0n/github-nvim-theme",
+    name = "theme:github",
+  },
 })

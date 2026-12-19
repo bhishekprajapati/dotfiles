@@ -64,6 +64,14 @@
       "rev": "c3c86b1f7bd0b5da81f04d6a36b137ae50f2f44e",
       "src": "https://github.com/folke/snacks.nvim"
     },
+    "theme:catppuccin": {
+      "rev": "df22a7035ee14966a4d3ed0af104d302d3c73a30",
+      "src": "https://github.com/catppuccin/nvim"
+    },
+    "theme:github": {
+      "rev": "c106c9472154d6b2c74b74565616b877ae8ed31d",
+      "src": "https://github.com/projekt0n/github-nvim-theme"
+    },
     "ts-comments": {
       "rev": "a59d6092213447450191122c9346f309161504cb",
       "src": "https://github.com/folke/ts-comments.nvim"
