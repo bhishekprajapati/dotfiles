@@ -77,93 +77,87 @@ local function restore_layout(sizes)
   end
 end
 
-return DefineLoaderSpec({
-  "https://github.com/folke/snacks.nvim",
-  name = "snacks",
-  setup = function()
-    require("snacks").setup({
+require("snacks").setup({
+  explorer = {
+    enabled = true,
+    replace_netrw = false,
+  },
+  picker = {
+    enabled = true,
+    sources = {
       explorer = {
-        enabled = true,
-        replace_netrw = false,
-      },
-      picker = {
-        enabled = true,
-        sources = {
-          explorer = {
-            hidden = true,
-            ignored = true,
-            exclude = { ".git" },
-            format = zed_format,
-            on_show = function(picker)
-              local win = picker.list.win.win
-              if win and vim.api.nvim_win_is_valid(win) then
-                vim.wo[win].winhighlight = table.concat({
-                  "Normal:SnacksPickerList",
-                  "NormalNC:SnacksPickerList",
-                  "NormalFloat:SnacksPickerList",
-                  "EndOfBuffer:SnacksPickerList",
-                  "CursorLine:SnacksPickerListCursorLine",
-                  "WinSeparator:SnacksWinSeparator",
-                }, ",")
-              end
-            end,
-            on_close = function(picker)
-              local root = picker.layout and picker.layout.root
-              if root and root:win_valid() then
-                explorer_width = vim.api.nvim_win_get_width(root.win)
-              end
-              local sizes = saved_layout
-              saved_layout = nil
-              if sizes then
-                vim.schedule(function()
-                  restore_layout(sizes)
-                end)
-              end
-            end,
-            icons = {
-              files = { dir = "\u{f024b} ", dir_open = "\u{f0770} " },
-            },
-            formatters = {
-              file = { filename_only = true, git_status_hl = true },
-              severity = { pos = "right" },
-            },
-            layout = {
-              preset = "sidebar",
-              hidden = { "input" },
-              preview = false,
-              layout = {
-                width = 32,
-                min_width = 16,
-                border = "none",
-              },
-            },
-            win = {
-              list = {
-                wo = {
-                  fillchars = "eob: ",
-                  cursorline = true,
-                  number = false,
-                  relativenumber = false,
-                  signcolumn = "no",
-                  statuscolumn = "",
-                  foldcolumn = "0",
-                  wrap = false,
-                },
-              },
+        hidden = true,
+        ignored = true,
+        exclude = { ".git" },
+        format = zed_format,
+        on_show = function(picker)
+          local win = picker.list.win.win
+          if win and vim.api.nvim_win_is_valid(win) then
+            vim.wo[win].winhighlight = table.concat({
+              "Normal:SnacksPickerList",
+              "NormalNC:SnacksPickerList",
+              "NormalFloat:SnacksPickerList",
+              "EndOfBuffer:SnacksPickerList",
+              "CursorLine:SnacksPickerListCursorLine",
+              "WinSeparator:SnacksWinSeparator",
+            }, ",")
+          end
+        end,
+        on_close = function(picker)
+          local root = picker.layout and picker.layout.root
+          if root and root:win_valid() then
+            explorer_width = vim.api.nvim_win_get_width(root.win)
+          end
+          local sizes = saved_layout
+          saved_layout = nil
+          if sizes then
+            vim.schedule(function()
+              restore_layout(sizes)
+            end)
+          end
+        end,
+        icons = {
+          files = { dir = "\u{f024b} ", dir_open = "\u{f0770} " },
+        },
+        formatters = {
+          file = { filename_only = true, git_status_hl = true },
+          severity = { pos = "right" },
+        },
+        layout = {
+          preset = "sidebar",
+          hidden = { "input" },
+          preview = false,
+          layout = {
+            width = 32,
+            min_width = 16,
+            border = "none",
+          },
+        },
+        win = {
+          list = {
+            wo = {
+              fillchars = "eob: ",
+              cursorline = true,
+              number = false,
+              relativenumber = false,
+              signcolumn = "no",
+              statuscolumn = "",
+              foldcolumn = "0",
+              wrap = false,
             },
           },
         },
       },
-    })
-
-    vim.keymap.set("n", "<leader>e", function()
-      local snacks = require("snacks")
-      if #snacks.picker.get({ source = "explorer" }) == 0 then
-        saved_layout = snapshot_layout()
-      end
-      snacks.explorer({
-        layout = { layout = { width = explorer_width } },
-      })
-    end, { desc = "Toggle File Tree" })
-  end,
+    },
+  },
 })
+
+vim.keymap.set("n", "<leader>e", function()
+  local snacks = require("snacks")
+  if #snacks.picker.get({ source = "explorer" }) == 0 then
+    saved_layout = snapshot_layout()
+  end
+  snacks.explorer({
+    layout = { layout = { width = explorer_width } },
+  })
+end, { desc = "Toggle File Tree" })
