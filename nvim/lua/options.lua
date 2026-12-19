@@ -1,3 +1,5 @@
+vim.o.shell = "nu"
+
 vim.opt.relativenumber = true
 vim.opt.number = true
 vim.opt.showtabline = 2
