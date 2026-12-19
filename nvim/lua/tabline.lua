@@ -80,7 +80,17 @@ function Tabline()
     end
   end
 
-  return table.concat(parts) .. "%#TabLineFill#"
+  local tab_count = vim.fn.tabpagenr("$")
+  local tab_info = ""
+  if tab_count > 1 then
+    tab_info = "%=%#TabLineSel# tab "
+      .. vim.fn.tabpagenr()
+      .. "/"
+      .. tab_count
+      .. " "
+  end
+
+  return table.concat(parts) .. "%#TabLineFill#" .. tab_info
 end
 
 vim.o.tabline = "%!v:lua.Tabline()"
