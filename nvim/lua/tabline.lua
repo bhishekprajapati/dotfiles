@@ -191,9 +191,9 @@ vim.api.nvim_create_autocmd({ "VimEnter", "SessionLoadPost" }, {
   callback = adopt_orphans,
 })
 
-vim.keymap.set("n", "H", function()
+nmap("H", function()
   cycle(-1)
 end, { desc = "Previous Buffer in Tab" })
-vim.keymap.set("n", "L", function()
+nmap("L", function()
   cycle(1)
 end, { desc = "Next Buffer in Tab" })

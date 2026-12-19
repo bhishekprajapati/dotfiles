@@ -12,14 +12,14 @@ vim.g.fff = {
   hl = { border = "FFFBorder", title = "FloatTitle" },
 }
 
-vim.keymap.set("n", "  ", function()
+nmap("  ", function()
   require("fff").find_files()
 end, { desc = "Find files" })
 
-vim.keymap.set("n", "<leader>/", function()
+nmap("<leader>/", function()
   require("fff").live_grep()
 end, { desc = "Search Text in Files" })
 
-vim.keymap.set({ "n", "x" }, "<leader>*", function()
+map({ "n", "x" }, "<leader>*", function()
   require("fff").live_grep_under_cursor()
 end, { desc = "Search Word Under Cursor" })

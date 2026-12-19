@@ -24,43 +24,23 @@ vim.diagnostic.config({
   },
 })
 
----@type { [1]: string, [2]: string, [3]: string|function, [4]: vim.keymap.set.Opts? }[]
-local map = {
-  {
-    "n",
-    "<leader>dd",
-    function()
-      vim.diagnostic.open_float({ scope = "line" })
-    end,
-    { desc = "Show Line Diagnostics" },
-  },
-  {
-    "n",
-    "<leader>dq",
-    vim.diagnostic.setqflist,
-    { desc = "List All Diagnostics" },
-  },
-  {
-    "n",
-    "<leader>dl",
-    function()
-      local lines = vim.diagnostic.config().virtual_lines
-      vim.diagnostic.config({
-        virtual_lines = not lines and { current_line = true } or false,
-        virtual_text = lines and {
-          spacing = 2,
-          prefix = "●",
-          source = "if_many",
-        } or false,
-      })
-    end,
-    { desc = "Toggle Diagnostic Lines" },
-  },
-}
+nmap("<leader>dd", function()
+  vim.diagnostic.open_float({ scope = "line" })
+end, { desc = "Show Line Diagnostics" })
 
-for _, bind in ipairs(map) do
-  vim.keymap.set(bind[1], bind[2], bind[3], bind[4])
-end
+nmap("<leader>dq", vim.diagnostic.setqflist, { desc = "List All Diagnostics" })
+
+nmap("<leader>dl", function()
+  local lines = vim.diagnostic.config().virtual_lines
+  vim.diagnostic.config({
+    virtual_lines = not lines and { current_line = true } or false,
+    virtual_text = lines and {
+      spacing = 2,
+      prefix = "●",
+      source = "if_many",
+    } or false,
+  })
+end, { desc = "Toggle Diagnostic Lines" })
 
 local severity_names = { "Error", "Warning", "Info", "Hint" }
 local severity_hl =
@@ -144,7 +124,7 @@ end
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("DiagnosticHover", { clear = true }),
   callback = function(args)
-    vim.keymap.set("n", "K", function()
+    nmap("K", function()
       hover_with_diagnostics(args.buf)
     end, { buffer = args.buf, desc = "Hover with Diagnostics" })
   end,

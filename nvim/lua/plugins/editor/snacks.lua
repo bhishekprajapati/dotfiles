@@ -152,7 +152,7 @@ require("snacks").setup({
   },
 })
 
-vim.keymap.set("n", "<leader>e", function()
+nmap("<leader>e", function()
   local snacks = require("snacks")
   if #snacks.picker.get({ source = "explorer" }) == 0 then
     saved_layout = snapshot_layout()

@@ -15,35 +15,35 @@ gs.setup({
     border = "single",
   },
   on_attach = function(buf)
-    local function map(modes, lhs, rhs, desc)
-      vim.keymap.set(modes, lhs, rhs, { buffer = buf, desc = desc })
-    end
-
-    map("n", "]h", function()
+    nmap("]h", function()
       gs.nav_hunk("next")
-    end, "Next Hunk")
-    map("n", "[h", function()
+    end, { buffer = buf, desc = "Next Hunk" })
+    nmap("[h", function()
       gs.nav_hunk("prev")
-    end, "Previous Hunk")
+    end, { buffer = buf, desc = "Previous Hunk" })
 
-    map("n", "<leader>hs", gs.stage_hunk, "Stage Hunk")
-    map("n", "<leader>hr", gs.reset_hunk, "Reset Hunk")
-    map("x", "<leader>hs", function()
+    nmap("<leader>hs", gs.stage_hunk, { buffer = buf, desc = "Stage Hunk" })
+    nmap("<leader>hr", gs.reset_hunk, { buffer = buf, desc = "Reset Hunk" })
+    xmap("<leader>hs", function()
       gs.stage_hunk({ vim.fn.line("."), vim.fn.line("v") })
-    end, "Stage Selection")
-    map("x", "<leader>hr", function()
+    end, { buffer = buf, desc = "Stage Selection" })
+    xmap("<leader>hr", function()
       gs.reset_hunk({ vim.fn.line("."), vim.fn.line("v") })
-    end, "Reset Selection")
-    map("n", "<leader>hS", gs.stage_buffer, "Stage File")
-    map("n", "<leader>hR", gs.reset_buffer, "Reset File")
-    map("n", "<leader>hp", gs.preview_hunk_inline, "Preview Hunk")
-    map("n", "<leader>hb", function()
+    end, { buffer = buf, desc = "Reset Selection" })
+    nmap("<leader>hS", gs.stage_buffer, { buffer = buf, desc = "Stage File" })
+    nmap("<leader>hR", gs.reset_buffer, { buffer = buf, desc = "Reset File" })
+    nmap(
+      "<leader>hp",
+      gs.preview_hunk_inline,
+      { buffer = buf, desc = "Preview Hunk" }
+    )
+    nmap("<leader>hb", function()
       gs.blame_line({ full = true })
-    end, "Blame Line")
-    map("n", "<leader>hB", gs.blame, "Blame File")
-    map("n", "<leader>hd", gs.diffthis, "Diff File")
-    map("n", "<leader>hq", function()
+    end, { buffer = buf, desc = "Blame Line" })
+    nmap("<leader>hB", gs.blame, { buffer = buf, desc = "Blame File" })
+    nmap("<leader>hd", gs.diffthis, { buffer = buf, desc = "Diff File" })
+    nmap("<leader>hq", function()
       gs.setqflist("all")
-    end, "List All Changes")
+    end, { buffer = buf, desc = "List All Changes" })
   end,
 })

@@ -98,25 +98,18 @@ aerial.setup({
     },
   },
   on_attach = function(bufnr)
-    vim.keymap.set("n", "[[", "<cmd>AerialPrev<cr>", {
-      buffer = bufnr,
-      desc = "Previous Symbol",
-    })
-    vim.keymap.set("n", "]]", "<cmd>AerialNext<cr>", {
-      buffer = bufnr,
-      desc = "Next Symbol",
-    })
+    nmap(
+      "[[",
+      "<cmd>AerialPrev<cr>",
+      { buffer = bufnr, desc = "Previous Symbol" }
+    )
+    nmap("]]", "<cmd>AerialNext<cr>", { buffer = bufnr, desc = "Next Symbol" })
   end,
 })
 
-vim.keymap.set(
-  "n",
-  "gO",
-  "<cmd>AerialToggle right<cr>",
-  { desc = "Toggle Outline" }
-)
+nmap("gO", "<cmd>AerialToggle right<cr>", { desc = "Toggle Outline" })
 
-vim.keymap.set("n", "<leader>o", function()
+nmap("<leader>o", function()
   if not require("aerial.backends").get() then
     vim.notify("No outline for this file", vim.log.levels.WARN)
     return
@@ -124,6 +117,6 @@ vim.keymap.set("n", "<leader>o", function()
   aerial.nav_toggle()
 end, { desc = "Symbol Navigator" })
 
-vim.keymap.set("n", "<leader>O", function()
+nmap("<leader>O", function()
   require("aerial.snacks").pick_symbol()
 end, { desc = "Search Symbols" })

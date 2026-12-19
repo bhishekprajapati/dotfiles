@@ -20,19 +20,9 @@ vim.api.nvim_create_autocmd("User", {
   end,
 })
 
-local map = {
-  { "<leader>qs", persistence.load, "Restore Session" },
-  { "<leader>qS", persistence.select, "Select Session" },
-  {
-    "<leader>ql",
-    function()
-      persistence.load({ last = true })
-    end,
-    "Restore Last Session",
-  },
-  { "<leader>qd", persistence.stop, "Don't Save Current Session" },
-}
-
-for _, bind in ipairs(map) do
-  vim.keymap.set("n", bind[1], bind[2], { desc = bind[3] })
-end
+nmap("<leader>qs", persistence.load, { desc = "Restore Session" })
+nmap("<leader>qS", persistence.select, { desc = "Select Session" })
+nmap("<leader>ql", function()
+  persistence.load({ last = true })
+end, { desc = "Restore Last Session" })
+nmap("<leader>qd", persistence.stop, { desc = "Don't Save Current Session" })

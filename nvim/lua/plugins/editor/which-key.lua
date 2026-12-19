@@ -17,6 +17,6 @@ wk.add({
   { "gr", group = "LSP" },
 })
 
-vim.keymap.set("n", "<leader>?", function()
+nmap("<leader>?", function()
   wk.show()
 end, { desc = "Show Keybinds" })

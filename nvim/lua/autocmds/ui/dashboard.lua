@@ -131,7 +131,7 @@ local function open()
   render(buf, win)
   vim.cmd.redrawtabline()
 
-  vim.keymap.set("n", "q", "<cmd>qa<cr>", { buffer = buf, nowait = true })
+  nmap("q", "<cmd>qa<cr>", { buffer = buf, nowait = true })
 
   vim.api.nvim_create_autocmd("VimResized", {
     buffer = buf,

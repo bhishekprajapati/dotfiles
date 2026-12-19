@@ -7,4 +7,4 @@ require("oil").setup({
   skip_confirm_for_simple_edits = true,
 })
 
-vim.keymap.set("n", "<leader>s", "<cmd>Oil<cr>", { desc = "Open Oil" })
+nmap("<leader>s", "<cmd>Oil<cr>", { desc = "Open Oil" })
