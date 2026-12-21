@@ -1,4 +1,10 @@
-require("github-theme").setup({})
+require("github-theme").setup({
+  specs = {
+    github_dark_tritanopia = {
+      bg1 = "#090c10",
+    },
+  },
+})
 
 local groups = {
   StatusLine = { fg = "#e6edf3", bg = "#21262d" },
