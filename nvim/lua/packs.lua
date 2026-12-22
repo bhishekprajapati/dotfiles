@@ -7,6 +7,12 @@ vim.api.nvim_create_autocmd("PackChanged", {
       end
       require("fff.download").download_or_build_binary()
     end
+    if name == "nvim-treesitter" and kind == "update" then
+      if not ev.data.active then
+        vim.cmd.packadd("nvim-treesitter")
+      end
+      vim.cmd("TSUpdate")
+    end
   end,
 })
 
@@ -27,6 +33,11 @@ vim.pack.add({
   { src = "https://github.com/MunifTanjim/nui.nvim", name = "nui.nvim" },
   { src = "https://github.com/folke/noice.nvim", name = "noice" },
   { src = "https://github.com/neovim/nvim-lspconfig", name = "nvim-lspconfig" },
+  {
+    src = "https://github.com/nvim-treesitter/nvim-treesitter",
+    name = "nvim-treesitter",
+    version = "main",
+  },
   { src = "https://github.com/stevearc/oil.nvim", name = "oil" },
   { src = "https://github.com/folke/persistence.nvim", name = "persistence" },
   { src = "https://github.com/folke/snacks.nvim", name = "snacks" },

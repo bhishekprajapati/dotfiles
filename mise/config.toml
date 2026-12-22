@@ -21,6 +21,7 @@ rust = { version = "stable", components = "rust-analyzer,clippy" }
 "starship" = "latest"
 stylua = "2.6.0"
 taplo = "latest"
+tree-sitter = "latest"
 zig = "0.17"
 zls = "0.17"
 "zoxide" = "latest"

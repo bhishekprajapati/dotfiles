@@ -52,6 +52,11 @@
       "rev": "017a2e40d926b3a7f6683400696d53a0fdd23a54",
       "src": "https://github.com/nvim-tree/nvim-tree.lua"
     },
+    "nvim-treesitter": {
+      "rev": "7691d6af4e970f33c80369e25bd151c62b21d04d",
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter",
+      "version": "'main'"
+    },
     "oil": {
       "rev": "4111fbea7a68b1f64527f3e531f78be895b286ee",
       "src": "https://github.com/stevearc/oil.nvim"

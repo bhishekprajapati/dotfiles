@@ -9,6 +9,31 @@ for lang, filetypes in pairs({
   vim.treesitter.language.register(lang, filetypes)
 end
 
+require("nvim-treesitter").install({
+  "bash",
+  "css",
+  "diff",
+  "git_config",
+  "git_rebase",
+  "gitcommit",
+  "html",
+  "hyprlang",
+  "javascript",
+  "jsdoc",
+  "json",
+  "luau",
+  "nu",
+  "regex",
+  "rust",
+  "scss",
+  "toml",
+  "tsx",
+  "typescript",
+  "vue",
+  "yaml",
+  "zig",
+})
+
 vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("NativeTreesitter", {
     clear = true,
