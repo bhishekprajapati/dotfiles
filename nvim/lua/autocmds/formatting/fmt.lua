@@ -1,4 +1,4 @@
-local skip = { lua_ls = true }
+local skip = { lua_ls = true, vtsls = true, vue_ls = true }
 
 local preferred_default = { "oxfmt" }
 

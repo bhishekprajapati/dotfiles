@@ -41,9 +41,104 @@ vim.lsp.config("stylua", {
   filetypes = { "lua", "luau" },
 })
 
+local function mise_npm_pkg(tool, pkg)
+  local data = vim.env.MISE_DATA_DIR
+    or vim.fs.joinpath(vim.env.HOME, ".local/share/mise")
+  local path = vim.fn.glob(
+    vim.fs.joinpath(data, "installs", tool, "*/node_modules", pkg),
+    false,
+    true
+  )[1]
+  return path and vim.uv.fs_realpath(path)
+end
+
+local vue_ls_path =
+  mise_npm_pkg("npm-vue-language-server", "@vue/language-server")
+local vtsls_tsdk = mise_npm_pkg(
+  "npm-vtsls-language-server",
+  ".mise/typescript@*/node_modules/typescript/lib"
+)
+
+local function tsdk(root)
+  local candidates = {
+    root and vim.fs.joinpath(root, "node_modules/typescript/lib"),
+    vtsls_tsdk,
+  }
+  for _, dir in pairs(candidates) do
+    local real = dir and vim.uv.fs_realpath(dir)
+    if real and vim.uv.fs_stat(vim.fs.joinpath(real, "typescript.js")) then
+      return real
+    end
+  end
+end
+
+vim.lsp.config("vue_ls", {
+  cmd = function(dispatchers, config)
+    local cmd = { "vue-language-server", "--stdio" }
+    local lib = tsdk((config or {}).root_dir)
+    if lib then
+      table.insert(cmd, "--tsdk=" .. lib)
+    end
+    return vim.lsp.rpc.start(cmd, dispatchers)
+  end,
+})
+
+local function is_vue_project(bufnr)
+  return vim.fs.root(bufnr, {
+    "nuxt.config.ts",
+    "nuxt.config.js",
+    "nuxt.config.mjs",
+    "node_modules/vue",
+  }) ~= nil
+end
+
+local tsc_root_dir = vim.lsp.config.tsc.root_dir
+vim.lsp.config("tsc", {
+  root_dir = function(bufnr, on_dir)
+    if not is_vue_project(bufnr) then
+      tsc_root_dir(bufnr, on_dir)
+    end
+  end,
+})
+
+local vtsls_root_dir = vim.lsp.config.vtsls.root_dir
+vim.lsp.config("vtsls", {
+  filetypes = {
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact",
+    "vue",
+  },
+  root_dir = function(bufnr, on_dir)
+    if is_vue_project(bufnr) then
+      vtsls_root_dir(bufnr, on_dir)
+    end
+  end,
+  settings = {
+    vtsls = {
+      autoUseWorkspaceTsdk = true,
+      tsserver = {
+        globalPlugins = {
+          {
+            name = "@vue/typescript-plugin",
+            location = vue_ls_path or "",
+            languages = { "vue" },
+            configNamespace = "typescript",
+            enableForWorkspaceTypeScriptVersions = true,
+          },
+        },
+      },
+    },
+  },
+})
+
 vim.lsp.enable({
   "jsonls",
   "tsc",
+  "vtsls",
+  "vue_ls",
+  "eslint",
   "lua_ls",
   "stylua",
   "oxfmt",
