@@ -22,6 +22,12 @@ nmap("<leader>|", "<cmd>vsplit<cr>", { desc = "Split Window Side by Side" })
 nmap("<leader>-", "<cmd>split<cr>", { desc = "Split Window Top and Bottom" })
 
 nmap("<leader>bd", "<cmd>bd<cr>", { desc = "Close window buffer" })
+nmap("<leader>ba", "<cmd>%bd<cr>", { desc = "Close all buffers" })
+nmap(
+  "<leader>bo",
+  '<cmd>%bd|e#|bd#|normal! `"<cr>',
+  { desc = "Close other buffers" }
+)
 
 map({ "n", "x" }, "<leader>y", '"+y', { desc = "Copy to System Clipboard" })
 nmap("<leader>Y", '"+yy', { desc = "Copy Line to System Clipboard" })
