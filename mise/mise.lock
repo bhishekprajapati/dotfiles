@@ -623,6 +623,12 @@ specifiers = ["latest"]
 [tools."npm:@openai/codex".provenance]
 repository = "github.com/openai/codex"
 
+[[tools."npm:@tailwindcss/language-server"]]
+version = "0.16.0"
+aube = { path = "locks/npm-tailwindcss-language-server/0.16.0", digest = "sha256:fc4d7ea57df94cfd16f73e26409d8070d4a9383fda9b9e92533a3e3df5c705fe" }
+backend = "npm:@tailwindcss/language-server"
+specifiers = ["latest"]
+
 [[tools."npm:@vtsls/language-server"]]
 version = "0.3.0"
 aube = { path = "locks/npm-vtsls-language-server/0.3.0", digest = "sha256:01dbbdacebfad214477dc984731884c3df57ddf222c4a2560cb0eb66f7910633" }

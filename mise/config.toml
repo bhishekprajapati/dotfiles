@@ -11,6 +11,7 @@ luau = "0.749"
 node = "24"
 "npm:@anthropic-ai/claude-code" = { version = "latest", allow_builds = true }
 "npm:@openai/codex" = "latest"
+"npm:@tailwindcss/language-server" = "latest"
 "npm:@vtsls/language-server" = "latest"
 "npm:@vue/language-server" = "3.2.4"
 "npm:oxfmt" = "latest"

@@ -133,12 +133,29 @@ vim.lsp.config("vtsls", {
   },
 })
 
+local tailwindcss_root_dir = vim.lsp.config.tailwindcss.root_dir
+vim.lsp.config("tailwindcss", {
+  root_dir = function(bufnr, on_dir)
+    local has_tailwind = vim.fs.root(bufnr, {
+      "tailwind.config.js",
+      "tailwind.config.cjs",
+      "tailwind.config.mjs",
+      "tailwind.config.ts",
+      "node_modules/tailwindcss",
+    })
+    if has_tailwind then
+      tailwindcss_root_dir(bufnr, on_dir)
+    end
+  end,
+})
+
 vim.lsp.enable({
   "jsonls",
   "tsc",
   "vtsls",
   "vue_ls",
   "eslint",
+  "tailwindcss",
   "lua_ls",
   "stylua",
   "oxfmt",
