@@ -228,6 +228,7 @@ url_api = "https://api.github.com/repos/hyprland-community/hyprls/releases/asset
 
 [tools."github:hyprland-community/hyprls"."platforms.linux-x64"]
 checksum = "sha256:c50758b56aa8521ec9113329bc40b0776b4feafcde2647e074ead5ee66e6db9e"
+checksum_source = "mise-versions"
 url = "https://github.com/hyprland-community/hyprls/releases/download/v0.14.0/hyprls-linux-x86_64.tar.gz"
 url_api = "https://api.github.com/repos/hyprland-community/hyprls/releases/assets/417264261"
 
@@ -718,6 +719,12 @@ repository = "github.com/vuejs/language-tools"
 version = "5.8.1"
 aube = { path = "locks/npm-bash-language-server/5.8.1", digest = "sha256:c211b6123e6e8967e02b459ea1721e5bb36cd9f4c200f2523ae1339118087bfa" }
 backend = "npm:bash-language-server"
+specifiers = ["latest"]
+
+[[tools."npm:dockerfile-language-server-nodejs"]]
+version = "0.15.0"
+aube = { path = "locks/npm-dockerfile-language-server-nodejs/0.15.0", digest = "sha256:6880afcf61b2038285079efa4624ae2d0d46a0ba49119260cd2c64abb3aac0d7" }
+backend = "npm:dockerfile-language-server-nodejs"
 specifiers = ["latest"]
 
 [[tools."npm:oxfmt"]]

@@ -160,6 +160,7 @@ vim.lsp.enable({
   "stylua",
   "oxfmt",
   "bashls",
+  "dockerls",
   "nushell",
   "rumdl",
   "taplo",
