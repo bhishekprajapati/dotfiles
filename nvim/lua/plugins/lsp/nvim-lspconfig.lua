@@ -29,14 +29,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 vim.opt.completeopt = { "menu", "menuone", "noinsert" }
 
-vim.lsp.config("rust_analyzer", {
-  settings = {
-    ["rust-analyzer"] = {
-      check = { command = "clippy" },
-    },
-  },
-})
-
 vim.lsp.config("stylua", {
   filetypes = { "lua", "luau" },
 })
@@ -168,7 +160,6 @@ vim.lsp.enable({
   "cssls",
   "html",
   "hyprls",
-  "rust_analyzer",
   "luau_lsp",
 })
 

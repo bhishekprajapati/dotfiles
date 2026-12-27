@@ -17,6 +17,10 @@ vim.api.nvim_create_autocmd("PackChanged", {
 })
 
 vim.pack.add({
+  {
+    src = "https://github.com/mrcjkb/rustaceanvim",
+    version = vim.version.range("^9"),
+  },
   { src = "https://github.com/stevearc/aerial.nvim", name = "aerial" },
   { src = "https://github.com/dmtrKovalenko/fff", name = "fff" },
   { src = "https://github.com/lewis6991/gitsigns.nvim", name = "gitsigns" },
