@@ -23,6 +23,12 @@ vim.pack.add({
   },
 
   {
+    src = "https://github.com/cordx56/rustowl",
+    name = "rustowl",
+    version = "v0.4.0",
+  },
+
+  {
     src = "https://github.com/stevearc/aerial.nvim",
     name = "aerial",
   },
